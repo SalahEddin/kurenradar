@@ -1,0 +1,183 @@
+# Announced changes at bol, PostNL, Exact Online and Shopify, in Sunset Scan's registry format:
+# https://github.com/larcx-idea/sunset-scan
+# Every date was read on the vendor's own page on 2026-12-31. Not yet checked with
+# `sunset-scan registry validate`.
+#
+# Left out, because code alone doesn't show who is affected:
+#   PostNL US parcels without a Zonos ID (2027-01-13), PostNL's limit of 25 shipments per request,
+#   bol's text process status IDs, and Exact's changes to GUIDs, webhooks and InvoiceSalesOrders.
+# See ../feed/changes.json for those.
+schema_version: 1
+advisories:
+  - id: bol/offers-api-v10
+    title: bol Offer API v10 shutdown
+    vendor: bol
+    kind: shutdown
+    effective: 2027-02-01
+    announced: 2026-01-19
+    replacement: Offer API v11 (PATCH /retailer/offers/{offer-id} and paged GET /retailer/offers)
+    summary: >-
+      The separate price and stock calls, the CSV export and the unpublished-offers report exist
+      only in v10. A plain PUT on an offer also stops, but a text match can't find that reliably.
+    source: https://developers.bol.com/en/news/reminder-offers-api-v10-will-be-discontinued-on-february-1-2027/
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: 'offers/(?:export|unpublished)(?![A-Za-z])'
+        context: [bol.com, vnd.retailer]
+      - type: pattern
+        pattern: 'offers/[^\s"''`]{1,60}/(?:price|stock)(?![A-Za-z])'
+        context: [bol.com, vnd.retailer]
+  - id: bol/transporter-code-tnt-brief
+    title: bol transporter code TNT_BRIEF removed
+    vendor: bol
+    kind: behavior-change
+    effective: 2026-07-23
+    announced: 2026-07-23
+    replacement: Transporter code TNT, with the labelType field to recognise letterbox labels
+    source: https://developers.bol.com/en/news/change-to-vvb-transporter-codes-in-delivery-options-api/
+    last_verified: 2026-12-31
+    affected:
+      - type: literal
+        ids: [TNT_BRIEF]
+        context: [bol.com, vnd.retailer, bol_retailer, bolretailer]
+  - id: postnl/activatereturn
+    title: PostNL activatereturn endpoint shutdown
+    vendor: PostNL
+    kind: shutdown
+    effective: 2026-08-01
+    announced: 2026-04-03
+    replacement: A new return shipment with its own barcode
+    source: https://developer.postnl.nl/operational-status/changelog/
+    last_verified: 2026-12-31
+    affected:
+      - type: literal
+        ids: [shipment/activatereturn]
+  - id: postnl/shipment-and-return-label
+    title: PostNL shipment-and-return label (option 152/026) removed
+    vendor: PostNL
+    kind: removed
+    effective: 2026-07-01
+    announced: 2026-04-03
+    replacement: A separate return shipment
+    source: https://developer.postnl.nl/operational-status/changelog/
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: '["'']152["''][^\n]{0,80}["'']026["'']'
+        context: [postnl]
+  - id: postnl/registered-letter-product-codes
+    title: PostNL product codes for registered international letters removed
+    vendor: PostNL
+    kind: removed
+    effective: 2026-02-25
+    replacement: Product code 6418
+    summary: >-
+      PostNL announced this on 2026-03-05, after it had taken effect.
+    source: https://developer.postnl.nl/operational-status/changelog/
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: '["''](?:6408|3060|6605|6040|6027)["'']'
+        context: [postnl]
+  - id: exact/xmldivisions
+    title: Exact Online XMLDivisions.aspx shutdown
+    vendor: Exact
+    kind: shutdown
+    effective: 2026-10-01
+    replacement: The REST API for divisions
+    source: https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges
+    last_verified: 2026-12-31
+    affected:
+      - type: literal
+        ids: [XMLDivisions.aspx]
+  - id: shopify/api-version-2025-07
+    title: Shopify API version 2025-07 end of support
+    vendor: Shopify
+    kind: behavior-change
+    effective: 2026-07-16
+    replacement: A supported Shopify API version
+    summary: >-
+      Calls don't fail. Shopify answers with the oldest supported version instead, so fields may
+      change or disappear.
+    source: https://shopify.dev/docs/api/usage/versioning
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: 'api/2025-07(?![0-9])'
+        context: [shopify]
+      - type: pattern
+        pattern: '["''`]2025-07["''`]'
+        context: [shopify]
+  - id: shopify/api-version-2025-10
+    title: Shopify API version 2025-10 end of support
+    vendor: Shopify
+    kind: behavior-change
+    effective: 2026-10-16
+    replacement: A supported Shopify API version
+    summary: >-
+      Calls don't fail. Shopify answers with the oldest supported version instead, so fields may
+      change or disappear.
+    source: https://shopify.dev/docs/api/usage/versioning
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: 'api/2025-10(?![0-9])'
+        context: [shopify]
+      - type: pattern
+        pattern: '["''`]2025-10["''`]'
+        context: [shopify]
+  - id: shopify/api-version-2026-01
+    title: Shopify API version 2026-01 end of support
+    vendor: Shopify
+    kind: behavior-change
+    effective: 2027-01-16
+    replacement: A supported Shopify API version
+    summary: >-
+      Calls don't fail. Shopify answers with the oldest supported version instead, so fields may
+      change or disappear.
+    source: https://shopify.dev/docs/api/usage/versioning
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: 'api/2026-01(?![0-9])'
+        context: [shopify]
+      - type: pattern
+        pattern: '["''`]2026-01["''`]'
+        context: [shopify]
+  - id: shopify/api-version-2026-04
+    title: Shopify API version 2026-04 end of support
+    vendor: Shopify
+    kind: behavior-change
+    effective: 2027-04-16
+    replacement: A supported Shopify API version
+    summary: >-
+      Calls don't fail. Shopify answers with the oldest supported version instead, so fields may
+      change or disappear.
+    source: https://shopify.dev/docs/api/usage/versioning
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: 'api/2026-04(?![0-9])'
+        context: [shopify]
+      - type: pattern
+        pattern: '["''`]2026-04["''`]'
+        context: [shopify]
+  - id: shopify/api-version-2026-07
+    title: Shopify API version 2026-07 end of support
+    vendor: Shopify
+    kind: behavior-change
+    effective: 2027-07-16
+    replacement: A supported Shopify API version
+    summary: >-
+      Calls don't fail. Shopify answers with the oldest supported version instead, so fields may
+      change or disappear.
+    source: https://shopify.dev/docs/api/usage/versioning
+    last_verified: 2026-12-31
+    affected:
+      - type: pattern
+        pattern: 'api/2026-07(?![0-9])'
+        context: [shopify]
+      - type: pattern
+        pattern: '["''`]2026-07["''`]'
+        context: [shopify]

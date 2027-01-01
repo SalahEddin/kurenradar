@@ -74,3 +74,10 @@ def test_the_real_page(tmp_path):
     assert all((tmp_path / "site" / name).is_file() for name in tags.files)
     assert "look_for" not in html
     assert json.loads((tmp_path / "site/feed/breaks.json").read_text())["schema"] == 1  # the integration reads this file
+
+
+def test_the_sister_site_is_linked_only_when_online(monkeypatch):
+    monkeypatch.setattr(b, "SISTER_ONLINE", False)
+    assert b.SISTER not in b.page()
+    monkeypatch.setattr(b, "SISTER_ONLINE", True)
+    assert b.page().count(f'href="{b.SISTER}"') == 2

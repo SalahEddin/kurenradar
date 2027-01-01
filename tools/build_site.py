@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from update_readme import DAYS, ROOT, SECTORS, order, spoken  # noqa: E402
 
 SHOWN = ("Webshops", "Parcels", "Payments", "Accounting", "Government")  # the other kinds are behind a button
+SISTER = "https://salaheddin.github.io/kurenradar-home-assistant/"
+SISTER_ONLINE = False  # set to True once that site works
 ICON = (
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" '
     'stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>'
@@ -126,12 +128,21 @@ def request():
     return (ROOT / "README.md").read_text().split("```text\n", 1)[1].split("\n```", 1)[0]
 
 
+def sister():
+    """The text about the Home Assistant integration, and its link at the bottom of the page."""
+    does = "that shows an alert in Home Assistant when a connection you use breaks."
+    if not SISTER_ONLINE:
+        return f"A free integration {does} It isn't available yet.", ""
+    return f'<a class="entry-link" href="{SISTER}">A free integration</a> {does}', f'            <a href="{SISTER}">For Home Assistant</a>\n'
+
+
 def page():
     data = json.loads((ROOT / "feed/changes.json").read_text())
     apis = json.loads((ROOT / "feed/apis.json").read_text())["apis"]
     kinds = {api["id"]: SECTORS[api["sector"]] for api in apis}
     changes, first = data["changes"], data["checked"]
     ids = {c["id"] for c in changes}
+    sister_text, sister_link = sister()
     return Template((ROOT / "site/template.html").read_text()).substitute(
         total=len(changes),
         changed=len({c["api_id"] for c in changes}),
@@ -141,6 +152,8 @@ def page():
         entries="\n\n".join(entry(c, kinds[c["api_id"]], first, ids) for c in in_order(changes, first)),
         covered=covered(apis),
         request=escape(request(), quote=False),
+        sister_text=sister_text,
+        sister_link=sister_link,
     )
 
 

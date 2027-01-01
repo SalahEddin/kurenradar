@@ -15,13 +15,13 @@ GOOD = {
     "updated": "2026-12-31T20:00:00Z",
     "breaks": [
         {
-            "id": "reinis-2026-11",
+            "id": "example-2026-11",
             "state": "fixed",
             "since": "2026-11-10",
-            "title": {"nl": "{addon} kan je Reinis-kalender niet lezen", "en": "{addon} can't read your Reinis calendar"},
+            "title": {"nl": "{addon} kan je Example-kalender niet lezen", "en": "{addon} can't read your Example calendar"},
             "text": {"nl": "Versie {version} lost het op.", "en": "Version {version} fixes it."},
             "affects": [
-                {"domain": "afvalwijzer", "repo": "xirixiz/homeassistant-afvalwijzer", "below": "2026.1024", "collectors": ["reinis"]}
+                {"domain": "waste_calendar", "repo": "example/waste-calendar", "below": "2026.1024", "collectors": ["example"]}
             ],
             "page": f"https://github.com/{LIST_REPO}/issues/12",
         }
@@ -55,7 +55,7 @@ def test_published_list_passes():
         (lambda d, b: d.pop("breaks"), "breaks"),
         (lambda d, b: b.pop("page"), "page"),
         (lambda d, b: d["breaks"].append(copy.deepcopy(b)), "twice"),
-        (lambda d, b: b.update(id="Reinis 2026"), "id"),
+        (lambda d, b: b.update(id="Example 2026"), "id"),
         (lambda d, b: b.update(state="broken"), "state"),
         (lambda d, b: b.update(since="2026-13-01"), "since"),
         (lambda d, b: b["title"].pop("nl"), "title"),
@@ -69,9 +69,9 @@ def test_published_list_passes():
         (lambda d, b: b.update(state="open"), "below"),
         (lambda d, b: b["affects"][0].update(below="soon"), "version"),
         (lambda d, b: b.update(affects=[]), "affects"),
-        (lambda d, b: b["affects"][0].update(repo="afvalwijzer"), "repo"),
-        (lambda d, b: b["affects"][0].update(collectors="reinis"), "collectors"),
-        (lambda d, b: b["affects"][0].update(colectors=["reinis"]), "colectors"),
+        (lambda d, b: b["affects"][0].update(repo="waste_calendar"), "repo"),
+        (lambda d, b: b["affects"][0].update(collectors="example"), "collectors"),
+        (lambda d, b: b["affects"][0].update(colectors=["example"]), "colectors"),
         (lambda d, b: b.update(page="https://example.com/12"), "page"),
     ],
 )
@@ -82,7 +82,7 @@ def test_faults_are_refused(change, words):
 
 
 def test_message_names_the_entry():
-    assert "reinis-2026-11" in changed(lambda d, b: b.update(state="broken"))[0]
+    assert "example-2026-11" in changed(lambda d, b: b.update(state="broken"))[0]
 
 
 def test_version_placeholder_needs_a_version():

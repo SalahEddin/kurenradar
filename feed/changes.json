@@ -1,43 +1,1863 @@
 {
-  "about": "Dated changes that can break working code. Every entry was read on an official page on 31 December 2026, unless 'source_note' says otherwise.",
-  "checked": "2026-12-31",
+  "about": "Dated changes that can break working code, soonest first after the ones that already happened. Every entry was read on an official page, unless 'source_note' says otherwise.",
+  "checked": "2027-01-01",
   "changes": [
-    {"id": "bol-offers-v10", "api": "bol Retailer API: offers", "announced": "2026-01-19", "effective": "2027-02-01", "look_for": ["/retailer/offers", "vnd.retailer.v10+json", "vnd.retailer.v10+csv"], "stops": "Offer API v10 is removed: every /retailer/offers call sent with v10 headers.", "do": "Use v11 headers (application/vnd.retailer.v11+json) for offers only. PATCH /retailer/offers/{offer-id} replaces the PUT calls for offer, price and stock. GET /retailer/offers (paged) replaces the CSV export. GET /retailer/offers/{offer-id}/not-for-sale-reasons is the closest match for the unpublished report. Writes answer 201 or 204 directly, without a process status.", "source": "https://developers.bol.com/en/news/reminder-offers-api-v10-will-be-discontinued-on-february-1-2027/"},
-    {"id": "bol-process-status-id", "api": "bol Retailer API: process status", "announced": "2026-04-03", "effective": "2026-05-12", "look_for": ["processStatusId"], "stops": "processStatusId is no longer numeric. Rolled out over two weeks from this date; offers came in the second week.", "do": "Treat it as text of any format.", "source": "https://developers.bol.com/en/news/upcoming-change-to-processstatusid-format/"},
-    {"id": "bol-tnt-brief", "api": "bol Retailer API: shipping labels", "announced": "2026-07-23", "effective": "2026-07-23", "look_for": ["TNT_BRIEF", "/shipping-labels/delivery-options"], "stops": "Transporter code TNT_BRIEF is no longer returned.", "do": "Read labelType to tell letterbox labels apart; the code is always TNT.", "source": "https://developers.bol.com/en/news/change-to-vvb-transporter-codes-in-delivery-options-api/"},
-    {"id": "bol-subscriptions-v11", "api": "bol Retailer API: subscriptions", "announced": "2026-09-02", "effective": null, "look_for": ["/retailer/subscriptions"], "stops": "v10 has a successor, but no end date is published. bol supports old versions for 9 months, so June 2027 would be the earliest.", "do": "In v11, 'url' becomes 'eventDestination' and the media type is application/vnd.subscriptions.v11+json. Creating, updating and deleting now complete directly, without a process status.", "source": "https://developers.bol.com/en/news/subscriptions-api-v11-is-now-available/"},
-    {"id": "bol-sso-permissions", "api": "bol APIs: single sign-on", "announced": "2026-09-08", "effective": "2026-09-22", "look_for": ["login.bol.com/authorize", "authorization_code"], "stops": "Users now choose which parts of the API an integration may use. Calls to a part they didn't grant return 403. This applies to new and renewed SSO authorisations; existing ones work until they expire. Named partners started on 8 September. Client Credentials integrations are not affected yet.", "do": "Tell users which components and permissions you need, read the granted permissions from the token, and handle 403.", "source": "https://developers.bol.com/en/news/improved-api-authorization-for-sso-integrations/"},
-    {"id": "bol-product-list-parents", "api": "bol Retailer API: product list", "announced": "2026-01-13", "effective": "2026-03-16", "look_for": ["/retailer/products/list"], "stops": "The product list returns only parent products, no variants. bol rolled this out gradually until 30 March 2026.", "do": "Don't expect variants in the answer, and check code that calculates positions.", "source": "https://developers.bol.com/en/news/update-to-product-list-endpoint-to-reflect-actual-positions/", "more": "https://developers.bol.com/en/news/update-product-list-endpoint-change/"},
-    {"id": "bol-commission-beta", "api": "bol Retailer API: commission (beta)", "announced": "2026-01-14", "effective": null, "look_for": ["/retailer/commissions"], "stops": "The beta endpoint has had no support since 1 March 2026. bol will remove it once there is an alternative, and gives no date.", "do": "Don't build on it. The regular /retailer/commission calls are not part of this notice.", "source": "https://developers.bol.com/en/news/deprecation-commission-beta-endpoint/", "source_note": "The announcement gives no path. /retailer/commissions is the commission call marked BETA in bol's v10 specification."},
-    {"id": "postnl-us-zonos", "api": "PostNL: labelling, shipment, confirming", "announced": "2026-09-29", "effective": "2027-01-13", "look_for": ["Customs", "HSTariffNr", "ExternalAccountReference", "ExternalProductReference", "internationalShipmentData", "hsTariffNumber", "externalAccountReference", "externalProductReference"], "stops": "Parcels to the US and Puerto Rico are refused without a valid Customs.ExternalAccountReference.", "do": "V2: send Customs.ExternalAccountReference (Zonos organisation ID), Customs.content.ExternalProductReference per item, a 10-digit HSTariffNr, the sender's CompanyName and the receiver's Name. V4: the same under internationalShipmentData.customs (externalAccountReference, content.externalProductReference, content.hsTariffNumber), with the receiver's lastName. Items that don't fall under the new customs rules need no product reference. Shops whose plugin can't send these can use MijnPostNL Zakelijk.", "source": "https://developer.postnl.nl/operational-status/changelog/", "more": "https://www.postnl.nl/en/business-solutions/international-parcel-services/shipping-to-us/"},
-    {"id": "postnl-activatereturn", "api": "PostNL: returns", "announced": "2026-04-03", "effective": "2026-08-01", "look_for": ["activatereturn"], "stops": "POST /parcels/v1/shipment/activatereturn returns an error.", "do": "Create each return as a new shipment with a new barcode.", "source": "https://developer.postnl.nl/operational-status/changelog/"},
-    {"id": "postnl-shipment-and-return", "api": "PostNL: labelling, shipment", "announced": "2026-04-03", "effective": "2026-07-01", "look_for": ["\"152\"", "\"026\"", "ProductOptions"], "stops": "Characteristic 152 with Option 026 (shipment-and-return label) returns an error. PostNL locations refuse returns with the old label after 1 August 2026.", "do": "Create a separate return shipment.", "source": "https://developer.postnl.nl/operational-status/changelog/"},
-    {"id": "postnl-max-25", "api": "PostNL: labelling, confirming", "announced": "2026-04-02", "effective": "2026-05-12", "look_for": ["/label", "/confirm", "Shipments"], "stops": "Requests with more than 25 shipments are refused.", "do": "Split into batches of at most 25.", "source": "https://developer.postnl.nl/operational-status/changelog/"},
-    {"id": "postnl-pobox-delivery-code", "api": "PostNL: labelling, shipment, confirming", "announced": "2026-01-27", "effective": "2026-02-24", "look_for": ["Delivery Code"], "stops": "Delivery Code shipments to a PO box fail with 400.", "do": "Check the address before you create the shipment.", "source": "https://developer.postnl.nl/operational-status/changelog/"},
-    {"id": "postnl-registered-letter-codes", "api": "PostNL: product codes", "announced": "2026-03-05", "effective": "2026-02-25", "look_for": ["6408", "3060", "6605", "6040", "6027"], "stops": "These codes for registered international letters are gone.", "do": "Use 6418.", "source": "https://developer.postnl.nl/operational-status/changelog/"},
-    {"id": "postnl-v4-international-barcode", "api": "PostNL: barcode, V4", "announced": "2026-03-10", "effective": null, "look_for": ["barcode"], "stops": "For V4, requesting an international barcode through the Barcode API is no longer supported. PostNL gives no separate date.", "do": "Request the label without a barcode and use the one PostNL returns. Its first letters differ, and tracking parcels outside the EU needs the status API's Reference method.", "source": "https://developer.postnl.nl/operational-status/changelog/"},
-    {"id": "postnl-letterbox-plus-sftp", "api": "PostNL: legacy sFTP", "announced": "2026-06-18", "effective": "2026-07-12", "look_for": ["2928", "2929"], "stops": "The old label layout for letterbox parcels+ (product codes 2928 and 2929) sent through legacy sFTP.", "do": "Build the new label; PostNL supplies the specifications. Through the API nothing is needed.", "source": "https://developer.postnl.nl/operational-status/changelog/"},
-    {"id": "exact-xml-topics", "api": "Exact Online: XML API", "announced": null, "effective": "2027-01", "look_for": ["XMLUpload.aspx", "XMLDownload.aspx", "Topic="], "stops": "Eleven XML topics are deprecated from January 2027: stock positions, purchase orders, deliveries, accounts receivable, VAT codes, GL accounts, accounts payable, bill of materials, sales orders, invoices, payment conditions.", "do": "Move to the matching REST APIs. Exact names no day. See also exact-xml-phase-out.", "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-2707-bc-xmlswitchrestapi?language=en_GB", "source_note": "The file names in look_for come from general knowledge of the API, not from this page."},
-    {"id": "exact-xmldivisions", "api": "Exact Online: XML API", "announced": null, "effective": "2026-10-01", "look_for": ["XMLDivisions.aspx"], "stops": "XMLDivisions.aspx is switched off.", "do": "Read divisions through the REST API.", "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges"},
-    {"id": "exact-invoicesalesorders", "api": "Exact Online: InvoiceSalesOrders", "announced": null, "effective": "2026-10", "look_for": ["InvoiceSalesOrders"], "stops": "A new parameter is mandatory.", "do": "Send Mode = 1 (asynchronous) and read the result with ProcessID.", "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges", "source_note": "The parameter comes from a community client's README, not from Exact's own page."},
-    {"id": "exact-own-guids", "api": "Exact Online: REST API", "announced": null, "effective": "2026-07-01", "look_for": ["\"ID\""], "stops": "You can no longer supply your own GUIDs.", "do": "Leave the ID field empty and use the ID that Exact returns.", "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Simulation-breaking-changes-2607-bc-customguids?language=en_GB"},
-    {"id": "exact-financialtransactions-webhook", "api": "Exact Online: webhooks", "announced": null, "effective": "2026-06", "look_for": ["FinancialTransactions"], "stops": "The FinancialTransactions webhook is replaced.", "do": "Subscribe to the replacement webhooks.", "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges"},
-    {"id": "shopify-2026-01", "api": "Shopify: all versioned APIs", "announced": "2026-01-01", "effective": "2027-01-16", "look_for": ["2026-01"], "stops": "Version 2026-01 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.", "do": "Move to a supported version and test it.", "source": "https://shopify.dev/docs/api/usage/versioning"},
-    {"id": "exact-xml-phase-out", "api": "Exact Online: XML API", "announced": null, "effective": "2027", "look_for": ["XMLUpload.aspx", "XMLDownload.aspx"], "stops": "Since 1 November 2026, new app registrations can only use REST APIs. Existing ones keep XML access until it is gradually phased out in 2027.", "do": "Start moving to the REST APIs.", "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Simulation-breaking-changes-2612-bc-restapis?language=en_GB", "source_note": "The file names in look_for come from general knowledge of the API, not from this page."},
-    {"id": "exact-ie-controls", "api": "Exact Online: login", "announced": null, "effective": "2027-03", "look_for": ["IWebBrowser2"], "stops": "Controls based on Internet Explorer are no longer supported.", "do": "Use a modern browser control such as WebView2 for the login window.", "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges"},
-    {"id": "shopify-2026-04", "api": "Shopify: all versioned APIs", "announced": "2026-04-01", "effective": "2027-04-16", "look_for": ["2026-04"], "stops": "Version 2026-04 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.", "do": "Move to a supported version and test it.", "source": "https://shopify.dev/docs/api/usage/versioning"},
-    {"id": "shopify-2026-07", "api": "Shopify: all versioned APIs", "announced": "2026-07-01", "effective": "2027-07-16", "look_for": ["2026-07"], "stops": "Version 2026-07 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.", "do": "Move to a supported version and test it.", "source": "https://shopify.dev/docs/api/usage/versioning"},
-    {"id": "shopify-2026-10", "api": "Shopify: all versioned APIs", "announced": "2026-10-01", "effective": "2027-10-16", "look_for": ["2026-10"], "stops": "Version 2026-10 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.", "do": "Move to a supported version and test it.", "source": "https://shopify.dev/docs/api/usage/versioning"},
-    {"id": "shopify-custom-app-ip-allowlist", "api": "Shopify: custom apps on other organisations' stores", "announced": "2026-11-11", "effective": "2027-01-01", "look_for": ["shopify.app.toml"], "stops": "Custom apps you installed on stores outside your own organisation need an IP allowlist, also where they are already installed. One app without it affects your ability to install any app on such stores. Not for apps used only within your own organisation or created by the merchant.", "do": "Set the allowed IP addresses for each app in Shopify's Dev Dashboard.", "source": "https://shopify.dev/changelog/ip-allowlists-are-now-required-for-custom-apps-installed-outside-your-organization", "source_note": "Code can't show whether an allowlist is set; check the Dev Dashboard."},
-    {"id": "shopify-network-access", "api": "Shopify: apps that run on the online store", "announced": "2026-11-19", "effective": "2027-01-01", "look_for": ["shopify.app.toml"], "stops": "Public apps, and custom apps on stores outside your organisation, must declare which servers they contact. Without it Shopify has refused deploys since 8 December 2026 and blocks new installs from 1 January 2027. This covers app embeds, script tags, app proxies, the write_themes scope and pixels with write_open_pixels.", "do": "Add allowed_sources under network_access in shopify.app.toml. An empty list counts.", "source": "https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store"},
-    {"id": "shopify-abandoned-checkout-url", "api": "Shopify: Admin API, all versions", "announced": "2026-11-19", "effective": "2027-01-01", "look_for": ["abandonedCheckoutUrl", "abandoned_checkout_url"], "stops": "The recovery link of an abandoned checkout needs approval for all four protected customer fields: name, email, phone and address. Public apps since 1 December 2026, all other apps from 1 January 2027.", "do": "Request that access, or stop reading the field.", "source": "https://shopify.dev/changelog/abandonedcheckouturl-now-requires-level-2-protected-customer-data-access"},
-    {"id": "shopify-public-app-ip-allowlist", "api": "Shopify: public apps", "announced": "2026-12-11", "effective": "2027-01-15", "look_for": ["shopify.app.toml"], "stops": "Public apps that don't enforce an IP allowlist lose API access and are uninstalled from every store.", "do": "Turn on enforcement in the Dev Dashboard before 15 January.", "source": "https://shopify.dev/changelog/public-apps-without-an-ip-allowlist-will-be-uninstalled", "source_note": "Code can't show whether an allowlist is set; check the Dev Dashboard."},
-    {"id": "shopify-ids-order", "api": "Shopify: all APIs, all versions", "announced": "2026-12-15", "effective": "2027-01-18", "look_for": ["since_id"], "stops": "A higher ID no longer means a newer record. 18 January 2027 is the earliest date; some resources switch later. In version 2027-04, IDs in REST answers and JSON webhooks become strings.", "do": "Compare creation times, not IDs. Don't use the highest ID as a sync checkpoint. Store IDs as strings.", "source": "https://shopify.dev/changelog/shopify-ids-are-opaque-strings-and-will-no-longer-imply-order"},
-    {"id": "shopify-fulfillment-customer-data", "api": "Shopify: REST Admin API fulfilment, all versions", "announced": "2026-12-18", "effective": "2027-01-19", "look_for": ["fulfillment_orders", "fulfillment_requests"], "stops": "Names, addresses, email and phone numbers disappear from fulfilment answers if the app isn't approved for that customer data. Rolls out over several weeks, without an error.", "do": "Request protected customer data access if you need these fields.", "source": "https://shopify.dev/changelog/rest-admin-api-fulfillment-responses-will-require-protected-customer-data-access-for-customer-fields", "source_note": "The paths in look_for come from general knowledge of the API."},
-    {"id": "shopify-orders-write-customers", "api": "Shopify: orderCreate and POST /orders, all versions", "announced": "2026-12-17", "effective": "2027-02-01", "look_for": ["orderCreate", "orders.json"], "stops": "Creating an order that also changes an existing customer is refused without the write_customers scope. An existing customer's default address is no longer replaced, without an error.", "do": "Request write_customers, or send only the customer's id or email.", "source": "https://shopify.dev/changelog/ordercreate-requires-write_customers-to-update-an-existing-customer-with-customer-toupsert"},
-    {"id": "shopify-gift-cards-write-customers", "api": "Shopify: REST Admin API gift cards, all versions", "announced": "2026-12-22", "effective": "2027-02-01", "look_for": ["gift_cards"], "stops": "Gift card requests that contain customer_id or recipient_id return 403 without the write_customers scope.", "do": "Request write_customers, or leave those fields out, also in full updates.", "source": "https://shopify.dev/changelog/rest-admin-api-gift-card-customer-assignments-will-require-write_customers-starting-february-1-2027"},
-    {"id": "shopify-script-tags", "api": "Shopify: script tags, all versions", "announced": "2026-08-24", "effective": "2027-03-01", "look_for": ["scriptTagCreate", "scriptTagUpdate", "script_tags"], "stops": "Script tags stop loading on storefronts. Creating or changing them has been refused since 1 October 2026.", "do": "Replace them with an app embed block, or a web pixel for analytics.", "source": "https://shopify.dev/changelog/online-store-script-tags-deprecation"},
-    {"id": "shopify-offline-tokens", "api": "Shopify: public apps", "announced": "2026-05-20", "effective": "2027-04-01", "look_for": ["admin/oauth/access_token"], "stops": "Admin API calls with an offline token that doesn't expire return 403. From 1 January 2027 such apps are removed from the App Store and can't be newly installed. Custom apps made before 1 December 2026 may keep their tokens.", "do": "Request tokens with expiring=1 and use the refresh token.", "source": "https://shopify.dev/changelog/migrate-to-expiring-offline-access-tokens-before-january-2027", "source_note": "The path in look_for comes from general knowledge of the API."},
-    {"id": "shopify-scripts", "api": "Shopify Scripts", "announced": "2026-04-09", "effective": "2026-06-30", "look_for": [], "stops": "All Shopify Scripts stopped running.", "do": "Move them to Shopify Functions.", "source": "https://shopify.dev/changelog/shopify-scripts-will-be-deprecated-on-june-30-2026", "source_note": "Scripts live in the shop's admin, so code doesn't show them."}
+    {
+      "id": "pay-nl-zero-amount",
+      "api_id": "pay-nl",
+      "api": "Pay.: orders",
+      "announced": "2026-01-14",
+      "effective": "2026-01-14",
+      "look_for": [
+        "pay.nl/v1/orders",
+        "Order:Create"
+      ],
+      "stops": "Order:Create gives an error for an amount of zero.",
+      "do": "Don't create orders of zero euros.",
+      "source": "https://developer.pay.nl/changelog/tgu-release-notes-14-01-2026",
+      "source_note": "The address in look_for comes from Pay.'s API reference."
+    },
+    {
+      "id": "pdok-lgn-old",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2025-08-07",
+      "effective": "2026-02-06",
+      "look_for": [
+        "wur/lgn/wms/v1_0"
+      ],
+      "stops": "The old address of the land use map (LGN 2023) is switched off.",
+      "do": "Use wur/landelijk-grondgebruik-nederland/wms/v1_0 with the layer lgn-actueel. It shows the newest year, not 2023.",
+      "source": "https://www.pdok.nl/-/nieuwe-url-voor-landelijk-grondgebruiksbestand-nederland-lgn2024-"
+    },
+    {
+      "id": "pdok-ammonia-areas",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2025-08-21",
+      "effective": "2026-02-23",
+      "look_for": [
+        "provincies/wet-ammoniak-veehouderij"
+      ],
+      "stops": "The ammonia and livestock areas of the provinces (WAV, INSPIRE version) are removed.",
+      "do": "Find another source. The post names none.",
+      "source": "https://www.pdok.nl/-/dataset-wet-ammoniak-en-veehouderij-gebieden-provincies-wav-inspire-geharmoniseerd-per-21-februari-2026-uit-productie"
+    },
+    {
+      "id": "postnl-pobox-delivery-code",
+      "api_id": "postnl",
+      "api": "PostNL: labelling, shipment, confirming",
+      "announced": "2026-01-27",
+      "effective": "2026-02-24",
+      "look_for": [
+        "Receiver address cannot be a postal box"
+      ],
+      "stops": "Delivery Code shipments to a PO box fail with 400.",
+      "do": "Check that the receiver's address isn't a PO box before you create a Delivery Code shipment.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/"
+    },
+    {
+      "id": "postnl-registered-letter-codes",
+      "api_id": "postnl",
+      "api": "PostNL: product codes",
+      "announced": "2026-03-05",
+      "effective": "2026-02-25",
+      "look_for": [
+        "6408",
+        "3060",
+        "6605",
+        "6040",
+        "6027"
+      ],
+      "stops": "These codes for registered international letters are gone.",
+      "do": "Use 6418.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/"
+    },
+    {
+      "id": "moneybird-report-xml",
+      "api_id": "moneybird",
+      "api": "Moneybird: reports",
+      "announced": "2026-03-10",
+      "effective": "2026-03-10",
+      "look_for": [
+        "reports/cash_flow",
+        "reports/general_ledger",
+        "reports/profit_loss"
+      ],
+      "stops": "The cash flow, general ledger and profit and loss reports no longer come as XML.",
+      "do": "Ask for JSON.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-03-10.md"
+    },
+    {
+      "id": "bol-product-list-parents",
+      "api_id": "bol-retailer",
+      "api": "bol Retailer API: product list",
+      "announced": "2026-01-13",
+      "effective": "2026-03-16",
+      "look_for": [
+        "/retailer/products/list"
+      ],
+      "stops": "The product list returns only parent products, no variants. bol rolled this out gradually until 30 March 2026.",
+      "do": "Don't expect variants in the answer, and check code that calculates positions.",
+      "source": "https://developers.bol.com/en/news/update-to-product-list-endpoint-to-reflect-actual-positions/",
+      "more": "https://developers.bol.com/en/news/update-product-list-endpoint-change/"
+    },
+    {
+      "id": "sendcloud-tracking-login",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: tracking",
+      "announced": "2026-04-29",
+      "effective": "2026-04-29",
+      "look_for": [
+        "/parcels/tracking"
+      ],
+      "stops": "The /parcels/tracking calls no longer accept a bearer token.",
+      "do": "Use the other login method that Sendcloud describes for these calls.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates."
+    },
+    {
+      "id": "bol-process-status-id",
+      "api_id": "bol-retailer",
+      "api": "bol Retailer API: process status",
+      "announced": "2026-04-03",
+      "effective": "2026-05-12",
+      "look_for": [
+        "processStatusId"
+      ],
+      "stops": "processStatusId is no longer numeric. Rolled out over two weeks from this date; offers came in the second week.",
+      "do": "Treat it as text of any format.",
+      "source": "https://developers.bol.com/en/news/upcoming-change-to-processstatusid-format/"
+    },
+    {
+      "id": "postnl-max-25",
+      "api_id": "postnl",
+      "api": "PostNL: labelling, confirming",
+      "announced": "2026-04-02",
+      "effective": "2026-05-12",
+      "look_for": [
+        "postnl.nl/shipment"
+      ],
+      "stops": "Requests with more than 25 shipments are refused.",
+      "do": "Split into batches of at most 25.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/"
+    },
+    {
+      "id": "exact-financialtransactions-webhook",
+      "api_id": "exact-online",
+      "api": "Exact Online: webhooks",
+      "announced": null,
+      "effective": "2026-06",
+      "look_for": [
+        "FinancialTransactions"
+      ],
+      "stops": "The FinancialTransactions webhook is replaced.",
+      "do": "Subscribe to the replacement webhooks.",
+      "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges"
+    },
+    {
+      "id": "pdok-drone-zones",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-02-09",
+      "effective": "2026-06-30",
+      "look_for": [
+        "lvnl/drone-no-flyzones"
+      ],
+      "stops": "The drone no-fly zones are removed, in every form.",
+      "do": "The post refers to a page on rijksoverheid.nl. It names no other API.",
+      "source": "https://www.pdok.nl/-/dataset-drone-no-fly-zones-uit-productie"
+    },
+    {
+      "id": "shopify-scripts",
+      "api_id": "shopify",
+      "api": "Shopify Scripts",
+      "announced": "2026-04-09",
+      "effective": "2026-06-30",
+      "look_for": [],
+      "stops": "All Shopify Scripts stopped running.",
+      "do": "Move them to Shopify Functions.",
+      "source": "https://shopify.dev/changelog/shopify-scripts-will-be-deprecated-on-june-30-2026",
+      "source_note": "Scripts live in the shop's admin, so code doesn't show them."
+    },
+    {
+      "id": "exact-own-guids",
+      "api_id": "exact-online",
+      "api": "Exact Online: REST API",
+      "announced": null,
+      "effective": "2026-07-01",
+      "look_for": [
+        "start.exactonline."
+      ],
+      "stops": "You can no longer supply your own GUIDs.",
+      "do": "Leave the ID field empty and use the ID that Exact returns.",
+      "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Simulation-breaking-changes-2607-bc-customguids?language=en_GB",
+      "source_note": "look_for is the address of the API. Only code that sends its own IDs is affected."
+    },
+    {
+      "id": "postnl-shipment-and-return",
+      "api_id": "postnl",
+      "api": "PostNL: labelling, shipment",
+      "announced": "2026-04-03",
+      "effective": "2026-07-01",
+      "look_for": [
+        "\"152\"",
+        "\"026\""
+      ],
+      "stops": "Characteristic 152 with Option 026 (shipment-and-return label) returns an error. PostNL locations refuse returns with the old label after 1 August 2026.",
+      "do": "Take characteristic 152 with option 026 out of the shipment request, and create each return as a shipment of its own with a new barcode.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/"
+    },
+    {
+      "id": "postnl-letterbox-plus-sftp",
+      "api_id": "postnl",
+      "api": "PostNL: legacy sFTP",
+      "announced": "2026-06-18",
+      "effective": "2026-07-12",
+      "look_for": [
+        "2928",
+        "2929"
+      ],
+      "stops": "The old label layout for letterbox parcels+ (product codes 2928 and 2929) sent through legacy sFTP.",
+      "do": "Build the new label; PostNL supplies the specifications. Through the API nothing is needed.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/"
+    },
+    {
+      "id": "bol-tnt-brief",
+      "api_id": "bol-retailer",
+      "api": "bol Retailer API: shipping labels",
+      "announced": "2026-07-23",
+      "effective": "2026-07-23",
+      "look_for": [
+        "TNT_BRIEF",
+        "/shipping-labels/delivery-options"
+      ],
+      "stops": "POST /retailer/shipping-labels/delivery-options no longer returns transporter code TNT_BRIEF for PostNL labels.",
+      "do": "Read labelType to tell letterbox labels apart. For PostNL the code is now always TNT.",
+      "source": "https://developers.bol.com/en/news/change-to-vvb-transporter-codes-in-delivery-options-api/"
+    },
+    {
+      "id": "pay-nl-merchant-lists",
+      "api_id": "pay-nl",
+      "api": "Pay.: lists",
+      "announced": "2026-07-28",
+      "effective": "2026-07-28",
+      "look_for": [
+        "/v2/merchants/list",
+        "/v2/authenticationtokens/list",
+        "Merchants:List",
+        "AuthenticationToken:List"
+      ],
+      "stops": "Two lists no longer contain deleted items, and Merchants:List has no filter on merchant any more. Nothing gives an error for the missing items.",
+      "do": "Don't count on deleted items being listed.",
+      "source": "https://developer.pay.nl/changelog/gms-release-notes-20-07-2026",
+      "source_note": "The addresses in look_for come from Pay.'s API reference."
+    },
+    {
+      "id": "amazon-order-status-notification",
+      "api_id": "amazon-sp-api",
+      "api": "Amazon: notifications",
+      "announced": "2023-06-21",
+      "effective": "2026-07-29",
+      "look_for": [
+        "ORDER_STATUS_CHANGE"
+      ],
+      "stops": "The notification ORDER_STATUS_CHANGE is no longer sent.",
+      "do": "Subscribe to a newer notification for orders.",
+      "source": "https://developer-docs.amazon/sp-api/docs/sp-api-deprecations.md",
+      "source_note": "The page gives the dates, not the replacement."
+    },
+    {
+      "id": "pay-nl-abort-full-id",
+      "api_id": "pay-nl",
+      "api": "Pay.: orders",
+      "announced": "2026-07-30",
+      "effective": "2026-07-30",
+      "look_for": [
+        "pay.nl/v1/orders",
+        "Order:Abort"
+      ],
+      "stops": "Order:Abort refuses partial order numbers.",
+      "do": "Send the full UUID or the full legacy_order_id.",
+      "source": "https://developer.pay.nl/changelog/tgu-release-notes-30-07-2026",
+      "source_note": "The address in look_for comes from Pay.'s API reference."
+    },
+    {
+      "id": "pay-nl-merchant-contact",
+      "api_id": "pay-nl",
+      "api": "Pay.: merchants",
+      "announced": "2026-06-15",
+      "effective": "2026-08-01",
+      "look_for": [
+        "pay.nl/v2/merchants",
+        "Merchant:Create"
+      ],
+      "stops": "A phone number and email address are required when you register a merchant. Without them, the request can take longer or be declined.",
+      "do": "Send contactPhone and contactEmail.",
+      "source": "https://developer.pay.nl/changelog/gms-release-notes-15-06-2026",
+      "source_note": "The post says '1 August' without a year."
+    },
+    {
+      "id": "postnl-activatereturn",
+      "api_id": "postnl",
+      "api": "PostNL: returns",
+      "announced": "2026-04-03",
+      "effective": "2026-08-01",
+      "look_for": [
+        "activatereturn"
+      ],
+      "stops": "POST /parcels/v1/shipment/activatereturn returns an error.",
+      "do": "Create each return as a new shipment with a new barcode.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/"
+    },
+    {
+      "id": "bird-sms-scope",
+      "api_id": "bird",
+      "api": "Bird: SMS",
+      "announced": "2026-08-15",
+      "effective": "2026-08-15",
+      "look_for": [
+        "/v1/sms/templates",
+        "/v1/sms/destinations"
+      ],
+      "stops": "Keys with only the sms scope get 403 on SMS templates and destinations.",
+      "do": "Create a new key with sms and sms_management. You can't add a scope to an existing key.",
+      "source": "https://bird.com/changelog/sms-management-scope/"
+    },
+    {
+      "id": "amazon-catalog-categories",
+      "api_id": "amazon-sp-api",
+      "api": "Amazon: catalogue",
+      "announced": "2025-05-21",
+      "effective": "2026-08-26",
+      "look_for": [
+        "listCatalogCategories"
+      ],
+      "stops": "The call listCatalogCategories of Catalog Items API v0 is removed.",
+      "do": "Move to the newer Catalog Items API.",
+      "source": "https://developer-docs.amazon/sp-api/docs/sp-api-deprecations.md",
+      "source_note": "The page gives the dates, not the replacement."
+    },
+    {
+      "id": "amazon-listings-issues-notification",
+      "api_id": "amazon-sp-api",
+      "api": "Amazon: notifications",
+      "announced": "2024-02-28",
+      "effective": "2026-08-26",
+      "look_for": [
+        "LISTINGS_ITEM_ISSUES_CHANGE"
+      ],
+      "stops": "Version 1.0 of the notification LISTINGS_ITEM_ISSUES_CHANGE is no longer sent.",
+      "do": "Subscribe to a newer payload version.",
+      "source": "https://developer-docs.amazon/sp-api/docs/sp-api-deprecations.md",
+      "source_note": "The page gives the dates and the version, not the replacement. Only subscriptions with payload version 1.0 are affected."
+    },
+    {
+      "id": "sendcloud-oauth-token",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: login",
+      "announced": "2026-08-28",
+      "effective": "2026-08-28",
+      "look_for": [
+        "/oauth2/token",
+        "refresh_token"
+      ],
+      "stops": "POST /oauth2/token accepts only HTTP Basic, and only grant_type client_credentials. The fields code, redirect_uri and refresh_token are gone from the request, and refresh_token and id_token from the answer.",
+      "do": "Log in with HTTP Basic, send grant_type=client_credentials and a scope, and request a new token instead of refreshing it.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates. This change asks for scope=api. Since October, the pages of the calls list scopes of their own, so check yours."
+    },
+    {
+      "id": "adyen-checkout-v37",
+      "api_id": "adyen-checkout",
+      "api": "Adyen: Checkout API",
+      "announced": "2026-09-18",
+      "effective": "2026-09-18",
+      "look_for": [
+        "/v37/"
+      ],
+      "stops": "Version 37 of the Checkout API is no longer supported.",
+      "do": "Move to the latest version. The upgrade guide lists the differences.",
+      "source": "https://docs.adyen.com/online-payments/release-notes.md",
+      "more": "https://docs.adyen.com/online-payments/upgrade-your-integration",
+      "source_note": "The date is that of the release note. The '/v37/' in look_for is how the version appears in Adyen's addresses."
+    },
+    {
+      "id": "pdok-neighbourhoods-old",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-03-19",
+      "effective": "2026-09-21",
+      "look_for": [
+        "cbs/wijkenbuurten/2012",
+        "cbs/wijkenbuurten/2017",
+        "cbs/wijkenbuurten/2018",
+        "cbs/wijkenbuurten/2019",
+        "cbs/wijkenbuurten/2020"
+      ],
+      "stops": "The neighbourhood maps (Wijken en Buurten) of 2012 and 2017 to 2020 are removed.",
+      "do": "Download the older years from CBS.",
+      "source": "https://www.pdok.nl/-/cbs-neemt-bij-pdok-5-datasets-wijken-en-buurten-uit-productie"
+    },
+    {
+      "id": "bol-sso-permissions",
+      "api_id": "bol-retailer",
+      "api": "bol APIs: single sign-on",
+      "announced": "2026-09-08",
+      "effective": "2026-09-22",
+      "look_for": [
+        "login.bol.com/authorize"
+      ],
+      "stops": "Users now choose which parts of the API an integration may use. Calls to a part they didn't grant return 403. This applies to new and renewed SSO authorisations; existing ones work until they expire. Named partners started on 8 September. Client Credentials integrations are not affected yet.",
+      "do": "bol says that no technical change is required. Tell users which components and permissions you need. If a call returns 403, the token shows which permissions were granted.",
+      "source": "https://developers.bol.com/en/news/improved-api-authorization-for-sso-integrations/"
+    },
+    {
+      "id": "sendcloud-customs-and-fields",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: customs, tracking and labels",
+      "announced": "2026-09-25",
+      "effective": "2026-09-25",
+      "look_for": [
+        "sub_status_code",
+        "status_description",
+        "parcels_ids",
+        "label_details",
+        "/orders/create-label",
+        "/api/v3/shipments",
+        "/api/v3/returns"
+      ],
+      "stops": "Shipments from the EU to a country outside the EU need customs_information. Returns need it too, unless you send customs_invoice_nr. Three status fields disappear from tracking events. In the answer of /orders/create-label-async, parcels_ids is now parcel_ids. In the answer of /orders/create-label-sync, label_details is now label and data is now a list.",
+      "do": "Send customs_information, change the names you read, and read data as a list.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates."
+    },
+    {
+      "id": "exact-invoicesalesorders",
+      "api_id": "exact-online",
+      "api": "Exact Online: InvoiceSalesOrders",
+      "announced": null,
+      "effective": "2026-10",
+      "look_for": [
+        "InvoiceSalesOrders"
+      ],
+      "stops": "A new parameter is mandatory.",
+      "do": "Send Mode = 1 (asynchronous) and read the result with ProcessID.",
+      "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges",
+      "source_note": "The parameter comes from a community client's README, not from Exact's own page."
+    },
+    {
+      "id": "exact-xmldivisions",
+      "api_id": "exact-online",
+      "api": "Exact Online: XML API",
+      "announced": null,
+      "effective": "2026-10-01",
+      "look_for": [
+        "XMLDivisions.aspx"
+      ],
+      "stops": "XMLDivisions.aspx is switched off.",
+      "do": "Read divisions through the REST API.",
+      "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges"
+    },
+    {
+      "id": "shopify-script-tags-create",
+      "api_id": "shopify",
+      "api": "Shopify: script tags, all versions",
+      "announced": "2026-08-24",
+      "effective": "2026-10-01",
+      "look_for": [
+        "scriptTagCreate",
+        "scriptTagUpdate",
+        "script_tags"
+      ],
+      "stops": "Creating or changing a script tag is refused. Existing ones run until 1 March 2027.",
+      "do": "Use an app embed block, or a web pixel for analytics.",
+      "source": "https://shopify.dev/changelog/online-store-script-tags-deprecation"
+    },
+    {
+      "id": "tweede-kamer-odata-v5",
+      "api_id": "tweede-kamer",
+      "api": "Tweede Kamer: OData",
+      "announced": "2026-05-29",
+      "effective": "2026-10-01",
+      "look_for": [
+        "OData/v4/2.0",
+        "Voortouwnaam",
+        "VRSNummer",
+        "SidVoortouw"
+      ],
+      "stops": "The old address OData/v4/2.0 returns nothing. Several fields have new names or are gone.",
+      "do": "Use OData/v5 and the new names in the table.",
+      "source": "https://opendata.tweedekamer.nl/nieuws/nieuwe-versie-odata-api"
+    },
+    {
+      "id": "sendcloud-event-status",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: webhooks",
+      "announced": "2026-10-05",
+      "effective": "2026-10-05",
+      "look_for": [
+        "parcels.event.created"
+      ],
+      "stops": "In the webhook for parcel events, the sub-statuses one, two and three are now '1', '2' and '3'. The phases announced, announcing, no_label and ready_to_send were removed on 5 October and came back on 19 October.",
+      "do": "Accept '1', '2' and '3', and keep handling the four phases.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates."
+    },
+    {
+      "id": "digipoort-certificates-2026",
+      "api_id": "logius",
+      "api": "Digipoort: certificates",
+      "announced": "2026-10-01",
+      "effective": "2026-10-08",
+      "look_for": [
+        "wus.procesinfrastructuur.nl",
+        "oe-cesop.procesinfrastructuur.nl"
+      ],
+      "stops": "The certificates of oe-cesop.procesinfrastructuur.nl (11 August) and wus.procesinfrastructuur.nl (8 October) were replaced. Software that trusts only the old ones can no longer connect.",
+      "do": "Install the new certificates.",
+      "source": "https://www.logius.nl/actueel/logius-vervangt-digipoort-certificaat-op-8-oktober-2026",
+      "more": "https://www.logius.nl/actueel/logius-vervangt-het-certificaat-oe-cesopprocesinfrastructuurnl-digipoort-controleer-uw",
+      "source_note": "The certificate of oe-cesop was announced on 30 July 2026, in the post under more."
+    },
+    {
+      "id": "pdok-neighbourhoods-2022",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-10-19",
+      "effective": "2026-10-19",
+      "look_for": [
+        "cbs/wijken-en-buurten-2022/ogc/v1"
+      ],
+      "stops": "The OGC API of the 2022 neighbourhood map is switched off.",
+      "do": "Use cbs/wijken-en-buurten-historisch/ogc/v1.",
+      "source": "https://www.pdok.nl/-/ogc-api-cbs-wijken-en-buurten-2022-uitgefaseerd"
+    },
+    {
+      "id": "sendcloud-parcels-and-insurance",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: shipments and shipping options",
+      "announced": "2026-10-26",
+      "effective": "2026-10-26",
+      "look_for": [
+        "sync-with-rules",
+        "additional_insured_price",
+        "total_insured_price",
+        "total_insurance"
+      ],
+      "stops": "Creating a shipment through sync-with-rules accepts at most 15 parcels instead of 50. Insured amounts in shipping options must be whole numbers.",
+      "do": "Split larger shipments and round the amounts.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates."
+    },
+    {
+      "id": "moneybird-additional-charges",
+      "api_id": "moneybird",
+      "api": "Moneybird: contacts and subscriptions",
+      "announced": "2026-10-27",
+      "effective": "2026-10-27",
+      "look_for": [
+        "additional_charges"
+      ],
+      "stops": "An additional charge on a contact or a subscription is refused without amount, description, period and product_id.",
+      "do": "Send all four.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-10-27.md"
+    },
+    {
+      "id": "logius-ca-ip",
+      "api_id": "logius",
+      "api": "Logius: Centraal Aansluitpunt",
+      "announced": "2026-09-02",
+      "effective": "2026-10-30",
+      "look_for": [],
+      "stops": "The IP addresses of the Centraal Aansluitpunt changed. Diginetwerk and Rijksweb now share one address. The DNS names stay the same.",
+      "do": "Follow the step plan that Logius emailed on 10 August 2026. Check fixed IP addresses in firewalls and routes.",
+      "source": "https://www.logius.nl/actueel/ip-adressen-centraal-aansluitpunt-en-koppelvlak-rijksbrede-voorzieningen-wijzigen",
+      "source_note": "Firewalls and routes are our example. The post says it depends on your setup."
+    },
+    {
+      "id": "knmi-station-d15",
+      "api_id": "knmi",
+      "api": "KNMI Data Platform: observations",
+      "announced": "2026-10-05",
+      "effective": "2026-11-01",
+      "look_for": [
+        "D15-FA-1",
+        "0-20000-0-06201"
+      ],
+      "stops": "Weather station D15-FA-1 gives no new data. The archive stays.",
+      "do": "Take the station out of live overviews.",
+      "source": "https://developer.dataplatform.knmi.nl/news"
+    },
+    {
+      "id": "pdok-boreholes-v1",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-05-08",
+      "effective": "2026-11-09",
+      "look_for": [
+        "bro-geologisch-booronderzoek-geharmoniseerd/wms/v1_0"
+      ],
+      "stops": "Version 1 of the geological borehole map service is removed.",
+      "do": "Use v2_0. The geometry is now Point instead of MultiPoint.",
+      "source": "https://www.pdok.nl/-/nieuwe-url-voor-inspire-geharmoniseerde-bro-dataset-geologisch-booronderzoek-"
+    },
+    {
+      "id": "amazon-settlement-reports",
+      "api_id": "amazon-sp-api",
+      "api": "Amazon: reports",
+      "announced": "2025-03-17",
+      "effective": "2026-11-11",
+      "look_for": [
+        "GET_V2_SETTLEMENT_REPORT_DATA_FLAT_FILE",
+        "GET_V2_SETTLEMENT_REPORT_DATA_XML"
+      ],
+      "stops": "Two types of settlement report are removed: the first flat file version and XML.",
+      "do": "Use another type of settlement report.",
+      "source": "https://developer-docs.amazon/sp-api/docs/sp-api-deprecations.md",
+      "source_note": "The page gives the dates and names, not the replacement. A newer type may start with the same letters, so check the full name."
+    },
+    {
+      "id": "picqer-pick-locations",
+      "api_id": "picqer",
+      "api": "Picqer: pick locations",
+      "announced": "2026-11-11",
+      "effective": "2026-11-11",
+      "look_for": [
+        "picklists"
+      ],
+      "stops": "A pick location in another warehouse is refused.",
+      "do": "Send only locations in the warehouse of the picklist.",
+      "source": "https://picqer.com/en/api/changelog"
+    },
+    {
+      "id": "picqer-suppliers",
+      "api_id": "picqer",
+      "api": "Picqer: suppliers",
+      "announced": "2026-11-13",
+      "effective": "2026-11-13",
+      "look_for": [
+        "idsupplier"
+      ],
+      "stops": "idsupplier can't be set to null for a product with several suppliers.",
+      "do": "Use the new supplier calls.",
+      "source": "https://picqer.com/en/api/changelog"
+    },
+    {
+      "id": "sendcloud-tracking-contract",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: tracking",
+      "announced": "2026-11-17",
+      "effective": "2026-11-17",
+      "look_for": [
+        "/parcels/tracking",
+        "ship_with"
+      ],
+      "stops": "POST /parcels/tracking is refused without contract_id in ship_with.",
+      "do": "Send contract_id.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates."
+    },
+    {
+      "id": "pdok-aerial-labels",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-06-17",
+      "effective": "2026-11-18",
+      "look_for": [
+        "bzk/luchtfotolabels"
+      ],
+      "stops": "The labels for aerial photos (luchtfotolabels) are removed.",
+      "do": "Use brt/achtergrondkaart.",
+      "source": "https://www.pdok.nl/-/uitfasering-dataset-luchtfotolabels"
+    },
+    {
+      "id": "picqer-returns",
+      "api_id": "picqer",
+      "api": "Picqer: returns",
+      "announced": "2026-11-19",
+      "effective": "2026-11-19",
+      "look_for": [
+        "added_to_stock"
+      ],
+      "stops": "Receiving a virtual composition with status added_to_stock is refused, together with every other product in that request.",
+      "do": "Use received or unsalable for these products.",
+      "source": "https://picqer.com/en/api/changelog"
+    },
+    {
+      "id": "berichtenbox-certificate",
+      "api_id": "logius",
+      "api": "MijnOverheid Berichtenbox: ebMS",
+      "announced": "2026-09-25",
+      "effective": "2026-11-24",
+      "look_for": [
+        "globe-ebms-internet.procesinfrastructuur.nl",
+        "globe-ebms-diginetwerk.procesinfrastructuur.nl"
+      ],
+      "stops": "The certificates of the Berichtenbox addresses were replaced.",
+      "do": "Install the new certificate, or move to the second address. Both need a new CPA: make it in the CPA register and send it to Logius.",
+      "source": "https://www.logius.nl/actueel/certificaatvervanging-globeberichtenbox-endpoints-actie-vereist-voor-10-en-24-november-2026"
+    },
+    {
+      "id": "kvk-dataservice-certificate",
+      "api_id": "kvk",
+      "api": "KVK: Dataservice",
+      "announced": "2026-10-09",
+      "effective": "2026-11-24",
+      "look_for": [
+        "dataservice.kvk.nl"
+      ],
+      "stops": "The certificate of the KVK Dataservice was replaced. Software that trusts only the old one can no longer connect.",
+      "do": "Trust the new certificate.",
+      "source": "https://status.kvk.nl/incidents/251153"
+    },
+    {
+      "id": "ccv-shop-2026-12",
+      "api_id": "ccv-shop",
+      "api": "CCV Shop API",
+      "announced": null,
+      "effective": "2026-12",
+      "look_for": [
+        "orderrows",
+        "500.24",
+        "apicredentialdevicesettings"
+      ],
+      "stops": "Calls below a parent that doesn't exist, such as the rows of an unknown order, now give error 500.24. Some used to answer 200 with an empty list. user.id is now a number instead of text, and SalesPOS switches accept only true or false.",
+      "do": "Handle the error, accept a number for user.id in orders, invoices, quotations and returns, and send only true or false for the SalesPOS switches.",
+      "source": "https://demo.ccvshop.nl/API/Docs/"
+    },
+    {
+      "id": "digipoort-old-wus",
+      "api_id": "logius",
+      "api": "Digipoort: messages to the tax office",
+      "announced": "2026-09-15",
+      "effective": "2026-12-01",
+      "look_for": [],
+      "stops": "The Belastingdienst no longer accepts messages sent through the WUS addresses of the old Digipoort.",
+      "do": "Move to the new Digipoort.",
+      "source": "https://www.logius.nl/actueel/voorkom-verstoringen-berichtenverkeer-wus-migreer-voor-1-december-2026-naar-nieuwe",
+      "source_note": "The post doesn't list the old addresses. Check which address your software uses."
+    },
+    {
+      "id": "shopify-abandoned-checkout-url-public",
+      "api_id": "shopify",
+      "api": "Shopify: Admin API, public apps",
+      "announced": "2026-11-19",
+      "effective": "2026-12-01",
+      "look_for": [
+        "abandonedCheckoutUrl",
+        "abandoned_checkout_url"
+      ],
+      "stops": "The recovery link of an abandoned checkout needs approval for all four protected customer fields: name, email, phone and address. Without it, a GraphQL query with this field fails and also loses the other checkout data in it. REST and webhooks leave the field out without an error.",
+      "do": "Take the field out of GraphQL queries, or request access to all four fields. That review can take weeks.",
+      "source": "https://shopify.dev/changelog/abandonedcheckouturl-now-requires-level-2-protected-customer-data-access"
+    },
+    {
+      "id": "moneybird-scopes-webhooks",
+      "api_id": "moneybird",
+      "api": "Moneybird: webhooks",
+      "announced": "2026-12-04",
+      "effective": "2026-12-04",
+      "look_for": [
+        "webhooks"
+      ],
+      "stops": "Creating a webhook needs more permissions: bank, documents, estimates, sales_invoices and time_entries.",
+      "do": "Ask for these scopes and let users connect again.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-04.md",
+      "more": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-21.md",
+      "source_note": "look_for is a common word. Only code that creates a Moneybird webhook is affected."
+    },
+    {
+      "id": "picqer-packaging",
+      "api_id": "picqer",
+      "api": "Picqer: shipments",
+      "announced": "2026-12-04",
+      "effective": "2026-12-04",
+      "look_for": [
+        "idpackaging"
+      ],
+      "stops": "A packaging that isn't allowed for a fulfilment customer is refused with 400, both as advice and in a shipment.",
+      "do": "Check which packagings the customer allows.",
+      "source": "https://picqer.com/en/api/changelog"
+    },
+    {
+      "id": "sendcloud-saved-contacts",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: address book",
+      "announced": "2026-12-07",
+      "effective": "2026-12-07",
+      "look_for": [
+        "/addresses/address-book",
+        "read:address-book",
+        "write:address-book"
+      ],
+      "stops": "The address book moved to /api/v3/addresses/saved-contacts, and its scopes have new names.",
+      "do": "Change the address and the scopes.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates."
+    },
+    {
+      "id": "bird-sip-to-header",
+      "api_id": "bird",
+      "api": "Bird: calls to SIP trunks",
+      "announced": "2026-12-08",
+      "effective": "2026-12-08",
+      "look_for": [],
+      "stops": "The To header of a call that is forwarded to a SIP trunk now has the dialled number with + and country code. Gateways with 'Rewrite To user part' set keep their own form.",
+      "do": "Change rules that expect the old form, or set 'Rewrite To user part' on the gateway.",
+      "source": "https://bird.com/changelog/sip-trunk-to-dialed-number/",
+      "source_note": "The date is that of the post."
+    },
+    {
+      "id": "sendcloud-phone-number",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: orders",
+      "announced": "2026-12-14",
+      "effective": "2026-12-14",
+      "look_for": [
+        "/api/v3/orders",
+        "\"phone\"",
+        "'phone'",
+        "phone:"
+      ],
+      "stops": "The field phone in the customer details of POST /api/v3/orders is now called phone_number.",
+      "do": "Rename the field.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "Sendcloud gives one date for each change, so we use it for both dates."
+    },
+    {
+      "id": "digid-saml-certificate",
+      "api_id": "logius",
+      "api": "DigiD: SAML",
+      "announced": "2026-12-15",
+      "effective": "2026-12-15",
+      "look_for": [
+        "qz7NN400U="
+      ],
+      "stops": "DigiD signs with a new SAML certificate. Logging in fails in software that doesn't refresh DigiD's metadata by itself.",
+      "do": "Refresh the metadata or install the new certificate, and clear any cache. Connections through api.digid.nl need nothing.",
+      "source": "https://www.logius.nl/actueel/update-vervanging-saml-signing-certificaat-digid-niet-geslaagd",
+      "source_note": "A first attempt on 14 December was undone."
+    },
+    {
+      "id": "moneybird-ledger-account-required",
+      "api_id": "moneybird",
+      "api": "Moneybird: ledger accounts",
+      "announced": "2026-12-16",
+      "effective": "2026-12-16",
+      "look_for": [
+        "ledger_accounts"
+      ],
+      "stops": "Creating or changing a ledger account fails without the object ledger_account.",
+      "do": "Send the object ledger_account. Keep taxonomy_code or rgs_code next to it, not inside it.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-16.md",
+      "source_note": "Where the codes go follows from how the changelog writes nested fields."
+    },
+    {
+      "id": "pdok-wkpb-old",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-06-17",
+      "effective": "2026-12-17",
+      "look_for": [
+        "kadaster/wkpb/wms/v1_0",
+        "kadaster/wkpb/wfs/v1_0",
+        "kadaster/wkpb/atom/v1_0"
+      ],
+      "stops": "The old addresses for public-law restrictions on property (WKPB) are switched off.",
+      "do": "Use kadaster/brk-publiekrechtelijke-beperkingen-wkpb. Its map has other layers.",
+      "source": "https://www.pdok.nl/-/oude-url-s-van-wkpb-uitgefaseerd",
+      "more": "https://www.pdok.nl/-/vernieuwde-versie-wkpb-services-bij-pdok"
+    },
+    {
+      "id": "woocommerce-draft-webhooks",
+      "api_id": "woocommerce",
+      "api": "WooCommerce: order webhooks",
+      "announced": "2026-12-01",
+      "effective": "2026-12-17",
+      "look_for": [
+        "checkout-draft"
+      ],
+      "stops": "From WooCommerce 11.4, orders with status checkout-draft no longer trigger order webhooks. Nothing gives an error.",
+      "do": "Don't use these webhooks to follow unfinished checkouts.",
+      "source": "https://developer.woocommerce.com/2026/12/01/woocommerce-11-4-pre-release/",
+      "source_note": "This starts when a shop installs 11.4. The date is that of 11.4.1 on the page under more.",
+      "more": "https://developer.woocommerce.com/releases/"
+    },
+    {
+      "id": "moneybird-scopes-ledger",
+      "api_id": "moneybird",
+      "api": "Moneybird: general ledger report",
+      "announced": "2026-12-21",
+      "effective": "2026-12-21",
+      "look_for": [
+        "reports/general_ledger"
+      ],
+      "stops": "The general ledger report needs more permissions: documents and sales_invoices.",
+      "do": "Ask for these scopes and let users connect again.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-21.md",
+      "more": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-21.md"
+    },
+    {
+      "id": "moneybird-scopes-balance",
+      "api_id": "moneybird",
+      "api": "Moneybird: balance sheet and working capital",
+      "announced": "2026-12-28",
+      "effective": "2026-12-28",
+      "look_for": [
+        "reports/balance_sheet",
+        "reports/working_capital"
+      ],
+      "stops": "The balance sheet and the working capital report need more permissions: documents and sales_invoices.",
+      "do": "Ask for these scopes and let users connect again.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-28.md",
+      "more": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-21.md"
+    },
+    {
+      "id": "loket-reports-december",
+      "api_id": "loket",
+      "api": "Loket: reports, December deadline",
+      "announced": "2026-09-07",
+      "effective": "2026-12-31",
+      "look_for": [
+        "/defaultset",
+        "/runoverview",
+        "/leave/overview/"
+      ],
+      "stops": "The old addresses of the leave overview, the default payroll set and the journal run overview had to be replaced by 31 December. Eighteen other reports had an earlier deadline in 2026.",
+      "do": "Use the new addresses in the table. Only the address changes.",
+      "source": "https://developer.loket.nl/ReportEndpointReplacements",
+      "source_note": "Loket calls this a migration deadline and doesn't say whether the old addresses stop on that day."
+    },
+    {
+      "id": "pdok-dtb",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-06-30",
+      "effective": "2026-12-31",
+      "look_for": [
+        "rws/digitaal-topografisch-bestand"
+      ],
+      "stops": "The topographic dataset of Rijkswaterstaat (DTB) is removed, in every form.",
+      "do": "Rijkswaterstaat replaces it with 1GIS.",
+      "source": "https://www.pdok.nl/-/uitfasering-dataset-digitaal-topografisch-bestand-eu"
+    },
+    {
+      "id": "pdok-gwsw",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-06-30",
+      "effective": "2026-12-31",
+      "look_for": [
+        "rioned/waterschappen-waterketen-gwsw"
+      ],
+      "stops": "The water chain dataset of the water boards (GWSW) is removed, in every form.",
+      "do": "Wait for the replacement that PDOK is working on, or use another source.",
+      "source": "https://www.pdok.nl/-/uitfasering-dataset-waterschappen-waterketen-gwsw"
+    },
+    {
+      "id": "exact-xml-phase-out",
+      "api_id": "exact-online",
+      "api": "Exact Online: XML API",
+      "announced": null,
+      "effective": "2027",
+      "look_for": [
+        "XMLUpload.aspx",
+        "XMLDownload.aspx"
+      ],
+      "stops": "Since 1 November 2026, new app registrations can only use REST APIs. Existing ones keep XML access until it is gradually phased out in 2027.",
+      "do": "Start moving to the REST APIs.",
+      "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Simulation-breaking-changes-2612-bc-restapis?language=en_GB",
+      "source_note": "The file names in look_for come from general knowledge of the API, not from this page."
+    },
+    {
+      "id": "exact-xml-topics",
+      "api_id": "exact-online",
+      "api": "Exact Online: XML API",
+      "announced": null,
+      "effective": "2027-01",
+      "look_for": [
+        "XMLUpload.aspx",
+        "XMLDownload.aspx",
+        "Topic="
+      ],
+      "stops": "Eleven XML topics are deprecated from January 2027: stock positions, purchase orders, deliveries, accounts receivable, VAT codes, GL accounts, accounts payable, bill of materials, sales orders, invoices, payment conditions.",
+      "do": "Move to the matching REST APIs. Exact names no day. See also exact-xml-phase-out.",
+      "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-2707-bc-xmlswitchrestapi?language=en_GB",
+      "source_note": "The file names in look_for come from general knowledge of the API, not from this page."
+    },
+    {
+      "id": "loket-fiscal-properties",
+      "api_id": "loket",
+      "api": "Loket: fiscal properties",
+      "announced": "2026-05-20",
+      "effective": "2027-01-01",
+      "look_for": [
+        "/fiscalproperties",
+        "/actualfiscalproperties"
+      ],
+      "stops": "The older versions of the calls for fiscal properties become obsolete. In the new one, thirtyPercentFacility and deviatingPercentageThirtyPercentFacility have endpoints of their own.",
+      "do": "Ask for version 2027-01-01 in the Accept header, and get the two fields for the 30% facility from their new endpoints.",
+      "source": "https://developer.loket.nl/Changelog",
+      "more": "https://developer.loket.nl/ApiDocs",
+      "source_note": "The number of the new version comes from the API documentation, under more."
+    },
+    {
+      "id": "mollie-settlement-amount",
+      "api_id": "mollie",
+      "api": "Mollie: payments, refunds, chargebacks, captures",
+      "announced": null,
+      "effective": "2027-01-01",
+      "look_for": [
+        "settlementAmount"
+      ],
+      "stops": "The field settlementAmount is removed from the answers of the Payments, Refunds, Chargebacks and Captures APIs.",
+      "do": "Get settlement data from the Settlements API or the list of balance transactions.",
+      "source": "https://docs.mollie.com/changelog/deprecate-settlementamount-on-payments-api-refunds-api-chargebacks-api-and-captu.md"
+    },
+    {
+      "id": "shopify-abandoned-checkout-url",
+      "api_id": "shopify",
+      "api": "Shopify: Admin API, custom apps",
+      "announced": "2026-11-19",
+      "effective": "2027-01-01",
+      "look_for": [
+        "abandonedCheckoutUrl",
+        "abandoned_checkout_url"
+      ],
+      "stops": "The recovery link of an abandoned checkout needs approval for all four protected customer fields: name, email, phone and address. Without it, a GraphQL query with this field fails and also loses the other checkout data in it. REST and webhooks leave the field out without an error.",
+      "do": "Take the field out of GraphQL queries, or request access to all four fields. That review can take weeks.",
+      "source": "https://shopify.dev/changelog/abandonedcheckouturl-now-requires-level-2-protected-customer-data-access"
+    },
+    {
+      "id": "shopify-custom-app-ip-allowlist",
+      "api_id": "shopify",
+      "api": "Shopify: custom apps on other organisations' stores",
+      "announced": "2026-11-11",
+      "effective": "2027-01-01",
+      "look_for": [
+        "shopify.app.toml"
+      ],
+      "stops": "Custom apps on stores outside your own organisation need an IP allowlist: new installs since 20 November 2026, existing ones from 1 January 2027. One app without it affects your ability to install any app on such stores. Not for apps used only within your own organisation or created by the merchant.",
+      "do": "Set the allowed IP addresses for each app in Shopify's Dev Dashboard. If they change, allow your hosting provider's networks (ASNs) and the countries it runs in.",
+      "source": "https://shopify.dev/changelog/ip-allowlists-are-now-required-for-custom-apps-installed-outside-your-organization",
+      "source_note": "Code can't show whether an allowlist is set; check the Dev Dashboard."
+    },
+    {
+      "id": "shopify-network-access",
+      "api_id": "shopify",
+      "api": "Shopify: apps that run on the online store",
+      "announced": "2026-11-19",
+      "effective": "2027-01-01",
+      "look_for": [
+        "shopify.app.toml"
+      ],
+      "stops": "Public apps, and custom apps on stores outside your organisation, must declare which servers they contact. Without it Shopify has refused deploys since 8 December 2026. From 1 January 2027 it blocks new installs, and one custom app without it blocks installs of all your apps outside your organisation. This covers theme app extension blocks, app embeds, script tags, app proxies, the write_themes scope and pixels with write_open_pixels.",
+      "do": "Add allowed_sources under network_access in shopify.app.toml, also if the list is empty, and deploy the app.",
+      "source": "https://shopify.dev/changelog/network-access-declarations-are-now-required-for-apps-that-run-on-the-online-store"
+    },
+    {
+      "id": "kvk-tls-ems",
+      "api_id": "kvk",
+      "api": "KVK: all connections",
+      "announced": "2026-12-02",
+      "effective": "2027-01-11",
+      "look_for": [],
+      "stops": "Connections that use TLS 1.2 without Extended Master Secret are refused.",
+      "do": "Move to TLS 1.3, or turn on Extended Master Secret.",
+      "source": "https://status.kvk.nl/info_notices/258012",
+      "source_note": "Code can't show this. Check the TLS settings of your server or library."
+    },
+    {
+      "id": "postnl-us-zonos",
+      "api_id": "postnl",
+      "api": "PostNL: labelling, shipment, confirming",
+      "announced": "2026-09-29",
+      "effective": "2027-01-13",
+      "look_for": [
+        "Customs",
+        "HSTariffNr",
+        "ExternalAccountReference",
+        "ExternalProductReference",
+        "internationalShipmentData",
+        "hsTariffNumber",
+        "externalAccountReference",
+        "externalProductReference"
+      ],
+      "stops": "Parcels to the US and Puerto Rico are refused without a valid Customs.ExternalAccountReference.",
+      "do": "First register your products with Zonos (https://zonos.com/postnl): the IDs come from that account, which has to be verified. V2: send Customs.ExternalAccountReference (organisation ID), Customs.content.ExternalProductReference per item (catalog item ID), a 10-digit HSTariffNr, the sender's CompanyName and the receiver's Name. V4: the same under internationalShipmentData.customs (externalAccountReference, content.externalProductReference, content.hsTariffNumber), with the receiver's lastName. Items outside the new customs rules need no product reference. If your plugin can't send these, use MijnPostNL Zakelijk.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/",
+      "more": "https://www.postnl.nl/en/business-solutions/international-parcel-services/shipping-to-us/"
+    },
+    {
+      "id": "amazon-token-tls",
+      "api_id": "amazon-sp-api",
+      "api": "Amazon: login for the Selling Partner API",
+      "announced": "2026-12-30",
+      "effective": "2027-01-15",
+      "look_for": [
+        "api.amazon.com/auth/o2/token"
+      ],
+      "stops": "Requests for a token over TLS 1.0 or 1.1 fail, so the whole Selling Partner API stops working for that app.",
+      "do": "Make sure your server uses TLS 1.2 or newer.",
+      "source": "https://developer-docs.amazon/sp-api/changelog/login-with-amazon-token-endpoint-requires-tls-12-or-later-starting-january-15-2027.md",
+      "source_note": "The date of the announcement comes from Amazon's changelog feed."
+    },
+    {
+      "id": "digipoort-machtigen",
+      "api_id": "logius",
+      "api": "Digipoort: Machtigen & Mededelen",
+      "announced": "2026-10-22",
+      "effective": "2027-01-15",
+      "look_for": [
+        "UWV-ZZ",
+        "UWV-SMZ",
+        "UWV-FI",
+        "UWV-ERZW"
+      ],
+      "stops": "Authorisations, service messages, pre-filled returns (VIA), processing reports, vehicle tax invoice data and dividend tax messages from the Belastingdienst, and several messages from UWV, move to the new Digipoort. From 15 to 17 January, calls for them give an error. After that, they work only for connections that have moved to the new Digipoort and its routing service.",
+      "do": "Finish the move before 15 January. Messages from that weekend arrive later; none are lost.",
+      "source": "https://www.logius.nl/actueel/onderhoud-machtigen-mededelen-van-15-tot-en-met-17-januari-2027-door-migratie-naar-nieuwe",
+      "source_note": "look_for finds only the UWV messages. The post gives no full codes for those of the Belastingdienst."
+    },
+    {
+      "id": "shopify-public-app-ip-allowlist",
+      "api_id": "shopify",
+      "api": "Shopify: public apps",
+      "announced": "2026-12-11",
+      "effective": "2027-01-15",
+      "look_for": [
+        "shopify.app.toml"
+      ],
+      "stops": "Public apps that don't enforce an IP allowlist have been out of the App Store since 20 November 2026. On 15 January 2027 they lose API access and are uninstalled from every store.",
+      "do": "In the Dev Dashboard, first add the addresses your app calls from, then turn on enforcement before 15 January.",
+      "source": "https://shopify.dev/changelog/public-apps-without-an-ip-allowlist-will-be-uninstalled",
+      "source_note": "Code can't show whether an allowlist is set; check the Dev Dashboard."
+    },
+    {
+      "id": "shopify-2026-01",
+      "api_id": "shopify",
+      "api": "Shopify: all versioned APIs",
+      "announced": "2026-01-01",
+      "effective": "2027-01-16",
+      "look_for": [
+        "/2026-01/",
+        "\"2026-01\"",
+        "'2026-01'",
+        "January26"
+      ],
+      "stops": "Version 2026-01 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.",
+      "do": "Move to a supported version and test it.",
+      "source": "https://shopify.dev/docs/api/usage/versioning",
+      "source_note": "The forms with quotes and the name of the constant come from Shopify's libraries, not from this page."
+    },
+    {
+      "id": "moneybird-events",
+      "api_id": "moneybird",
+      "api": "Moneybird: contacts, documents, invoices, estimates, time entries and tasks",
+      "announced": "2026-11-17",
+      "effective": "2027-01-17",
+      "look_for": [
+        ".events",
+        "['events']",
+        "[\"events\"]"
+      ],
+      "stops": "The field events disappears from the answers for contacts, documents, estimates, sales invoices, external and recurring sales invoices, time entries and task lists.",
+      "do": "Don't rely on events in these answers. Check whether the new call GET /{administration_id}/events gives you what you need.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-11-17.md",
+      "source_note": "The source doesn't name a replacement, but adds the new call in the same file."
+    },
+    {
+      "id": "shopify-ids-order",
+      "api_id": "shopify",
+      "api": "Shopify: all APIs, all versions",
+      "announced": "2026-12-15",
+      "effective": "2027-01-18",
+      "look_for": [
+        "since_id",
+        "revisionId",
+        "revision_id",
+        "sortKey: ID"
+      ],
+      "stops": "A higher ID no longer means a newer record. 18 January 2027 is the earliest date; some resources switch later. since_id and sorting by ID still work but are deprecated. In version 2027-04, IDs in REST answers and JSON webhooks become strings, and GraphQL lists are sorted by creation date unless you ask for something else.",
+      "do": "Compare creation times, not IDs. Don't use the highest ID as a sync checkpoint. Store IDs as strings, and pass the sortKey you rely on.",
+      "source": "https://shopify.dev/changelog/shopify-ids-are-opaque-strings-and-will-no-longer-imply-order"
+    },
+    {
+      "id": "shopify-fulfillment-customer-data",
+      "api_id": "shopify",
+      "api": "Shopify: REST Admin API fulfilment, all versions",
+      "announced": "2026-12-18",
+      "effective": "2027-01-19",
+      "look_for": [
+        "fulfillment_orders",
+        "fulfillment_request",
+        "cancellation_request",
+        "/events.json"
+      ],
+      "stops": "Names, addresses, email and phone numbers disappear from fulfilment answers if the app isn't approved for that customer data. Fulfilment events lose the address and location. Rolls out over several weeks, without an error.",
+      "do": "Request protected customer data access if you need these fields.",
+      "source": "https://shopify.dev/changelog/rest-admin-api-fulfillment-responses-will-require-protected-customer-data-access-for-customer-fields",
+      "source_note": "The paths in look_for come from general knowledge of the API."
+    },
+    {
+      "id": "pdok-flood-risk-v1",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-07-29",
+      "effective": "2027-01-29",
+      "look_for": [
+        "rws/overstromingen-risicogebied/wms/v1_0",
+        "rws/overstromingen-risicogebied/wfs/v1_0",
+        "rws/overstromingen-risicogebied/ogc/v1",
+        "rws/overstromingen-gebeurtenis"
+      ],
+      "stops": "Version 1 of the flood risk areas and all services with observed floods are removed.",
+      "do": "Use version 2 of overstromingen-risicogebied, and overstromingen-gevarengebied.",
+      "source": "https://www.pdok.nl/-/pdok-vernieuwt-de-gebieden-met-natuurrisico-s"
+    },
+    {
+      "id": "loket-reports-january",
+      "api_id": "loket",
+      "api": "Loket: reports, January deadline",
+      "announced": "2026-09-07",
+      "effective": "2027-01-31",
+      "look_for": [
+        "accumulatedbasicjournalresultsreport",
+        "accumulatedjournalrunresultsreport",
+        "attachmentsofearningsreport",
+        "fiscalcompanycarreport",
+        "journalentriesperdistributionunitoverviews",
+        "/educations/reports/"
+      ],
+      "stops": "The old addresses of six reports have to be replaced by 31 January, including attachments of earnings and company cars. Four of them had no new address yet on 1 January.",
+      "do": "Use the new addresses in the table, and check it again for the missing ones. Only the address changes.",
+      "source": "https://developer.loket.nl/ReportEndpointReplacements",
+      "source_note": "Loket calls this a migration deadline and doesn't say whether the old addresses stop on that day."
+    },
+    {
+      "id": "bol-offers-v10",
+      "api_id": "bol-retailer",
+      "api": "bol Retailer API: offers",
+      "announced": "2026-01-19",
+      "effective": "2027-02-01",
+      "look_for": [
+        "/retailer/offers"
+      ],
+      "stops": "Offer API v10 is removed: every /retailer/offers call sent with v10 headers.",
+      "do": "Use v11 headers (application/vnd.retailer.v11+json) for offers only. PATCH /retailer/offers/{offer-id} replaces the PUT calls for offer, price and stock. GET /retailer/offers (paged) replaces the CSV export. GET /retailer/offers/{offer-id}/not-for-sale-reasons is the closest match for the unpublished report. Writes answer 201 or 204 directly, without a process status.",
+      "source": "https://developers.bol.com/en/news/reminder-offers-api-v10-will-be-discontinued-on-february-1-2027/",
+      "more": "https://api.bol.com/retailer/public/Retailer-API/v11/functional/offer-api/offer-api.html",
+      "source_note": "The source gives the end date. The replacements come from the documentation of version 11, under more."
+    },
+    {
+      "id": "knmi-wms-axis",
+      "api_id": "knmi",
+      "api": "KNMI Data Platform: WMS",
+      "announced": "2026-10-29",
+      "effective": "2027-02-01",
+      "look_for": [
+        "3d-radar-composite",
+        "GLM_L2_LCFA",
+        "knmi_probability_possible_dangerous_weather",
+        "msg_cpp_products",
+        "mtg_cpp_products",
+        "netherlands_earthquake_magnitude_completeness",
+        "nl_rdr_data_rtcor_5m",
+        "radar_forecast_2.0",
+        "radar_reflectivity_composites",
+        "seamless_precipitation_ensemble_forecast_probabilities",
+        "DATASET=Tx1",
+        "uwcw_extra_ha43_bess_0p05deg",
+        "DATASET=wins50"
+      ],
+      "stops": "Fourteen old WMS datasets are removed.",
+      "do": "Use the new dataset names in KNMI's table. Datasets that aren't in the table don't change. If you use one that is, with WMS 1.3.0 and CRS:84, EPSG:3035 or EPSG:32661, also swap the order of the axes in BBOX.",
+      "source": "https://developer.dataplatform.knmi.nl/news"
+    },
+    {
+      "id": "shopify-gift-cards-write-customers",
+      "api_id": "shopify",
+      "api": "Shopify: REST Admin API gift cards, all versions",
+      "announced": "2026-12-22",
+      "effective": "2027-02-01",
+      "look_for": [
+        "gift_cards"
+      ],
+      "stops": "Creating a gift card with customer_id or recipient_id, or changing one with customer_id, returns 403 without the write_customers scope.",
+      "do": "Request write_customers and have merchants approve it, or leave those fields out, also in full updates.",
+      "source": "https://shopify.dev/changelog/rest-admin-api-gift-card-customer-assignments-will-require-write_customers-starting-february-1-2027"
+    },
+    {
+      "id": "shopify-orders-write-customers",
+      "api_id": "shopify",
+      "api": "Shopify: orderCreate and POST /orders, all versions",
+      "announced": "2026-12-17",
+      "effective": "2027-02-01",
+      "look_for": [
+        "orderCreate",
+        "toUpsert",
+        "orders.json"
+      ],
+      "stops": "Without the write_customers scope, orderCreate is refused if customer.toUpsert matches an existing customer, and POST /orders.json returns 403 if it sets any customer field other than id or email. No order is created. An existing customer's default address is also no longer replaced, without an error.",
+      "do": "Request write_customers and have merchants approve it. Without it: in GraphQL, use customer.toAssociate for existing customers and toUpsert only for new ones. In REST, send only the customer's id or email.",
+      "source": "https://shopify.dev/changelog/ordercreate-requires-write_customers-to-update-an-existing-customer-with-customer-toupsert"
+    },
+    {
+      "id": "trengo-old-api-keys",
+      "api_id": "trengo",
+      "api": "Trengo: API keys",
+      "announced": null,
+      "effective": "2027-02-01",
+      "look_for": [
+        "app.trengo.com/api/v2"
+      ],
+      "stops": "API keys that don't start with trpat_ or trsa_ stop working after 31 January 2027. Calls then get 401.",
+      "do": "Create a new personal or service account key under Settings > Integrations > Rest API.",
+      "source": "https://developers.trengo.com/docs/rate-limiting",
+      "source_note": "look_for is the address of the API, so it also finds code that already uses a new key."
+    },
+    {
+      "id": "pdok-groundwater-v1",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-08-03",
+      "effective": "2027-02-03",
+      "look_for": [
+        "bro-grondwatergebruiksysteem-geharmoniseerd/wms/v1_0",
+        "PF.ProductionSite"
+      ],
+      "stops": "Version 1 of the groundwater use map service is removed.",
+      "do": "Use v2_0. The layer PF.ProductionSite is now called PF.WaterCollectionTreatmentAndSupply. The geometry is now MultiPoint instead of Point, and the identifiers changed.",
+      "source": "https://www.pdok.nl/-/nieuwe-url-voor-inspire-geharmoniseerde-bro-dataset-grondwatergebruiksysteem-"
+    },
+    {
+      "id": "ndw-datex-v2",
+      "api_id": "ndw",
+      "api": "NDW: live traffic data",
+      "announced": null,
+      "effective": "2027-02-09",
+      "look_for": [
+        "measurement.xml.gz",
+        "measurement_current.xml.gz",
+        "trafficspeed.xml.gz",
+        "traveltime.xml.gz",
+        "ndw_avg_meetlocaties_shapefile.zip"
+      ],
+      "stops": "Four live traffic files in DATEX II version 2.3 and the shapefile with measuring points stop.",
+      "do": "Use the new DATEX II version 3 files. Both versions are available until then.",
+      "source": "https://opendata.ndw.nu/"
+    },
+    {
+      "id": "recruitee-careers-token",
+      "api_id": "recruitee",
+      "api": "Recruitee: Careers Site API",
+      "announced": null,
+      "effective": "2027-02-10",
+      "look_for": [
+        ".recruitee.com/api/offers"
+      ],
+      "stops": "Calls without a token get 401, both for listing jobs and for sending applications.",
+      "do": "Create a Careers API token for each company account, and send it with every call in the header X-Careers-Sites-Token.",
+      "source": "https://docs.recruitee.com/reference/authentication-1",
+      "source_note": "A careers site on its own domain won't match look_for."
+    },
+    {
+      "id": "moneybird-debtor-creditor-reports",
+      "api_id": "moneybird",
+      "api": "Moneybird: reports",
+      "announced": "2026-12-21",
+      "effective": "2027-02-15",
+      "look_for": [
+        "reports/debtors",
+        "reports/creditors",
+        "reports/debtors_aging",
+        "reports/creditors_aging"
+      ],
+      "stops": "Four reports end: debtors, creditors and the ageing report of each.",
+      "do": "Find another way to get these figures before 15 February.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-21.md",
+      "source_note": "The source gives an end date but no replacement."
+    },
+    {
+      "id": "digipoort-ftp",
+      "api_id": "logius",
+      "api": "Digipoort: FTP",
+      "announced": "2026-12-03",
+      "effective": "2027-03",
+      "look_for": [],
+      "stops": "The FTP connection moves in March 2027. After that, messages can't be sent through the current one. The new one has another account, password and address, and accepts only registered IP addresses.",
+      "do": "If Logius doesn't have your contact details yet, send them with your IP address and the public part of your certificate, never the private key.",
+      "source": "https://www.logius.nl/actueel/gebruikt-u-de-ftp-verbinding-van-digipoort-deel-uw-contactgegevens-met-logius"
+    },
+    {
+      "id": "exact-ie-controls",
+      "api_id": "exact-online",
+      "api": "Exact Online: login",
+      "announced": null,
+      "effective": "2027-03",
+      "look_for": [
+        "IWebBrowser2"
+      ],
+      "stops": "Controls based on Internet Explorer are no longer supported.",
+      "do": "Use a modern browser control such as WebView2 for the login window.",
+      "source": "https://support.exactonline.com/community/s/article/All-All-DNO-Content-breaking-changes-breakingchanges"
+    },
+    {
+      "id": "moneybird-bank-account",
+      "api_id": "moneybird",
+      "api": "Moneybird: contacts",
+      "announced": "2026-12-04",
+      "effective": "2027-03-01",
+      "look_for": [
+        "bank_account"
+      ],
+      "stops": "The field bank_account ends when you create or change a contact.",
+      "do": "Stop sending contact[bank_account].",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-04.md",
+      "source_note": "The source gives an end date but no replacement."
+    },
+    {
+      "id": "moneybird-rgs-code",
+      "api_id": "moneybird",
+      "api": "Moneybird: ledger accounts",
+      "announced": "2026-12-16",
+      "effective": "2027-03-01",
+      "look_for": [
+        "rgs_code"
+      ],
+      "stops": "The field rgs_code ends when you create or change a ledger account.",
+      "do": "Use the new field taxonomy_code.",
+      "source": "https://github.com/moneybird/openapi/blob/main/changelog/2026-12-16.md",
+      "source_note": "That taxonomy_code replaces rgs_code follows from both changes appearing together; the source doesn't say so."
+    },
+    {
+      "id": "shopify-script-tags",
+      "api_id": "shopify",
+      "api": "Shopify: script tags, all versions",
+      "announced": "2026-08-24",
+      "effective": "2027-03-01",
+      "look_for": [
+        "scriptTagCreate",
+        "scriptTagUpdate",
+        "script_tags"
+      ],
+      "stops": "Existing script tags stop loading on storefronts.",
+      "do": "Replace them with an app embed block, which users of your app must switch on themselves. For analytics, use a web pixel, which needs no action from them.",
+      "source": "https://shopify.dev/changelog/online-store-script-tags-deprecation"
+    },
+    {
+      "id": "amazon-orders-v0",
+      "api_id": "amazon-sp-api",
+      "api": "Amazon: orders",
+      "announced": "2026-01-28",
+      "effective": "2027-03-27",
+      "look_for": [
+        "/orders/v0/orders",
+        "getOrderItems",
+        "getOrderBuyerInfo",
+        "getOrderAddress"
+      ],
+      "stops": "Six calls of Orders API v0 are removed: getOrders, getOrder, getOrderBuyerInfo, getOrderAddress, getOrderItems and getOrderItemsBuyerInfo.",
+      "do": "Move to the newer Orders API.",
+      "source": "https://developer-docs.amazon/sp-api/docs/sp-api-deprecations.md",
+      "source_note": "The page gives the dates and calls, not the replacement. The address in look_for comes from general knowledge and can also find a v0 call that isn't on the list."
+    },
+    {
+      "id": "loket-reports-march",
+      "api_id": "loket",
+      "api": "Loket: payslips and year-end statements",
+      "announced": "2026-09-07",
+      "effective": "2027-03-31",
+      "look_for": [
+        "/payslips",
+        "/wagesheet",
+        "/runoverviews",
+        "/runoverviewperemployment",
+        "/yearendstatements"
+      ],
+      "stops": "The old addresses of payslips, wage sheets, run overviews and year-end statements have to be replaced by 31 March.",
+      "do": "Use the new addresses in the table. Only the address changes. The payslip for one payroll run had no new address yet on 1 January.",
+      "source": "https://developer.loket.nl/ReportEndpointReplacements",
+      "source_note": "Loket calls this a migration deadline and doesn't say whether the old addresses stop on that day. look_for also finds the new addresses of payslips and year-end statements."
+    },
+    {
+      "id": "shopify-offline-tokens",
+      "api_id": "shopify",
+      "api": "Shopify: public apps",
+      "announced": "2026-05-20",
+      "effective": "2027-04-01",
+      "look_for": [
+        "/admin/oauth/access_token"
+      ],
+      "stops": "Admin API calls from public apps with an offline token that doesn't expire return 403. From 1 January 2027 such apps are removed from the App Store and can't be newly installed. Custom apps made before 1 December 2026 may keep their tokens.",
+      "do": "Request tokens with expiring=1, store and use the refresh token, and replace the tokens of existing installations.",
+      "source": "https://shopify.dev/changelog/migrate-to-expiring-offline-access-tokens-before-january-2027",
+      "source_note": "First announced on 20 May 2026. The dates come from the newer post of 27 October. The rule for custom apps and expiring=1 are in the post under more. The path in look_for comes from general knowledge.",
+      "more": "https://shopify.dev/changelog/expiring-offline-access-tokens-required-for-new-custom-apps-as-of-december-1-2026"
+    },
+    {
+      "id": "pdok-daw",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-10-13",
+      "effective": "2027-04-13",
+      "look_for": [
+        "kadaster/deltaplan-agrarisch-waterbeheer"
+      ],
+      "stops": "The farm water projects dataset (DAW) is removed, in every form.",
+      "do": "Find another source. The post names none.",
+      "source": "https://www.pdok.nl/-/uitfasering-dataset-projecten-deltaplan-agrarisch-waterbeheer-daw-"
+    },
+    {
+      "id": "shopify-2026-04",
+      "api_id": "shopify",
+      "api": "Shopify: all versioned APIs",
+      "announced": "2026-04-01",
+      "effective": "2027-04-16",
+      "look_for": [
+        "/2026-04/",
+        "\"2026-04\"",
+        "'2026-04'",
+        "April26"
+      ],
+      "stops": "Version 2026-04 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.",
+      "do": "Move to a supported version and test it.",
+      "source": "https://shopify.dev/docs/api/usage/versioning",
+      "source_note": "The forms with quotes and the name of the constant come from Shopify's libraries, not from this page."
+    },
+    {
+      "id": "pdok-walking-routes",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-12-01",
+      "effective": "2027-06-01",
+      "look_for": [
+        "wandelnet/landelijke-wandelroutes",
+        "wandelnet/regionale-wandelnetwerken"
+      ],
+      "stops": "The national walking routes and regional walking networks are removed.",
+      "do": "Get them from the Routedatabank. Organisations can ask for a login to its data; without one there is only a viewer.",
+      "source": "https://www.pdok.nl/-/uitfasering-datasets-landelijke-wandelroutes-en-regionale-wandelnetwerken"
+    },
+    {
+      "id": "pdok-lf-routes",
+      "api_id": "pdok",
+      "api": "PDOK map services",
+      "announced": "2026-12-14",
+      "effective": "2027-06-14",
+      "look_for": [
+        "fietsplatform/landelijke-fietsroutes"
+      ],
+      "stops": "The national cycle routes (LF routes) are removed.",
+      "do": "Get them from the Routedatabank. Organisations can ask for a login to its data; without one there is only a viewer. The cycle junction networks stay at PDOK.",
+      "source": "https://www.pdok.nl/-/uitfasering-dataset-landelijke-fietsroutes-lf-routes-"
+    },
+    {
+      "id": "shopify-2026-07",
+      "api_id": "shopify",
+      "api": "Shopify: all versioned APIs",
+      "announced": "2026-07-01",
+      "effective": "2027-07-16",
+      "look_for": [
+        "/2026-07/",
+        "\"2026-07\"",
+        "'2026-07'",
+        "July26"
+      ],
+      "stops": "Version 2026-07 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.",
+      "do": "Move to a supported version and test it.",
+      "source": "https://shopify.dev/docs/api/usage/versioning",
+      "source_note": "The forms with quotes and the name of the constant come from Shopify's libraries, not from this page."
+    },
+    {
+      "id": "knmi-anonymous-key",
+      "api_id": "knmi",
+      "api": "KNMI Data Platform: Open Data",
+      "announced": "2026-06-30",
+      "effective": "2027-08-01",
+      "look_for": [],
+      "stops": "The shared anonymous key expires. KNMI replaces it every year.",
+      "do": "Request your own key. That one doesn't expire.",
+      "source": "https://developer.dataplatform.knmi.nl/news"
+    },
+    {
+      "id": "amazon-finances-v0",
+      "api_id": "amazon-sp-api",
+      "api": "Amazon: finances",
+      "announced": "2025-07-21",
+      "effective": "2027-08-27",
+      "look_for": [
+        "listFinancialEvents"
+      ],
+      "stops": "Three calls of Finances API v0 are removed: listFinancialEvents, and the same by group and by order.",
+      "do": "Move to the newer Finances API.",
+      "source": "https://developer-docs.amazon/sp-api/docs/sp-api-deprecations.md",
+      "source_note": "The page gives the dates and calls, not the replacement."
+    },
+    {
+      "id": "shopify-2026-10",
+      "api_id": "shopify",
+      "api": "Shopify: all versioned APIs",
+      "announced": "2026-10-01",
+      "effective": "2027-10-16",
+      "look_for": [
+        "/2026-10/",
+        "\"2026-10\"",
+        "'2026-10'",
+        "October26"
+      ],
+      "stops": "Version 2026-10 is no longer served. Calls don't fail: Shopify answers with the oldest supported version, so fields may change.",
+      "do": "Move to a supported version and test it.",
+      "source": "https://shopify.dev/docs/api/usage/versioning",
+      "source_note": "The forms with quotes and the name of the constant come from Shopify's libraries, not from this page."
+    },
+    {
+      "id": "digipoort-g4",
+      "api_id": "logius",
+      "api": "Digipoort: certificates",
+      "announced": "2026-08-20",
+      "effective": "2028-11-12",
+      "look_for": [],
+      "stops": "The current PKIoverheid certificates (G1 Private and G3) expire on 12 November 2028 at the latest. The new G4 certificates need RSASSA-PSS.",
+      "do": "Check that your TLS software supports RSASSA-PSS. Digipoort expects to accept G4 from the end of March 2027.",
+      "source": "https://www.logius.nl/actueel/overstap-naar-g4-certificaten-voor-digipoort-begin-op-tijd"
+    },
+    {
+      "id": "adobe-commerce-aliases",
+      "api_id": "adobe-commerce",
+      "api": "Adobe Commerce and Magento: GraphQL",
+      "announced": null,
+      "effective": null,
+      "look_for": [],
+      "stops": "From version 2.4.9, a GraphQL request with more than ten aliases is refused.",
+      "do": "Split large requests, or raise the limit in the shop's settings.",
+      "source": "https://developer.adobe.com/commerce/php/development/backward-incompatible-changes/",
+      "source_note": "This starts when a shop installs 2.4.9. Searching for a text won't find it: count the aliases in your queries. Adobe doesn't expect standard storefronts to be affected."
+    },
+    {
+      "id": "bol-commission-beta",
+      "api_id": "bol-retailer",
+      "api": "bol Retailer API: commission (beta)",
+      "announced": "2026-01-14",
+      "effective": null,
+      "look_for": [
+        "/retailer/commissions"
+      ],
+      "stops": "The beta endpoint has had no support since 1 March 2026. bol will remove it once there is an alternative, and gives no date.",
+      "do": "Don't build on it. The regular /retailer/commission calls are not part of this notice.",
+      "source": "https://developers.bol.com/en/news/deprecation-commission-beta-endpoint/",
+      "source_note": "The announcement gives no path. /retailer/commissions is the commission call marked BETA in bol's v10 specification."
+    },
+    {
+      "id": "bol-subscriptions-v11",
+      "api_id": "bol-retailer",
+      "api": "bol Retailer API: subscriptions",
+      "announced": "2026-09-02",
+      "effective": null,
+      "look_for": [
+        "/retailer/subscriptions"
+      ],
+      "stops": "v10 has a successor, but no end date is published. bol supports old versions for 9 months, so June 2027 would be the earliest.",
+      "do": "In v11, 'url' becomes 'eventDestination' and the media type is application/vnd.subscriptions.v11+json. Creating, updating and deleting now complete directly, without a process status.",
+      "source": "https://developers.bol.com/en/news/subscriptions-api-v11-is-now-available/",
+      "source_note": "The 9 months come from bol's terms of service, under more. The new media type comes from the specification.",
+      "more": "https://developers.bol.com/en/news/api-terms-of-service-updated/"
+    },
+    {
+      "id": "channable-orders-v1",
+      "api_id": "channable",
+      "api": "Channable: orders",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "/v1/companies/"
+      ],
+      "stops": "The version 1 calls that list orders and get one order are deprecated. No end date is given.",
+      "do": "Use version 2 for these two calls. Keep version 1 for shipments, cancellations and returns: version 2 doesn't have those.",
+      "source": "https://api.channable.com/v1/openapi",
+      "source_note": "look_for also finds version 1 calls that are not deprecated."
+    },
+    {
+      "id": "dhl-deprecated-calls",
+      "api_id": "dhl-ecommerce-nl",
+      "api": "DHL eCommerce NL: My DHL Parcel API",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "/customsdeclarations",
+        "/parcel-shop-locations"
+      ],
+      "stops": "POST /customsdeclarations and the parameter zipCode for pickup points are deprecated. No end date is given.",
+      "do": "Use postalCode instead of zipCode. For customs, look at POST /customs/declarations, which is only for Benelux customers, and ask DHL whether it replaces the old call.",
+      "source": "https://api-gw.dhlparcel.nl/docs/combined.json",
+      "source_note": "That postalCode replaces zipCode follows from the two standing side by side."
+    },
+    {
+      "id": "homewizard-local-v1",
+      "api_id": "homewizard",
+      "api": "HomeWizard: local API",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "/api/v1/data"
+      ],
+      "stops": "Version 1 of the local API will be removed. No date is given.",
+      "do": "Move to version 2 if your device supports it. It needs HTTPS and a token. Check HomeWizard's list of devices first: the Watermeter has no version 2 yet.",
+      "source": "https://api-documentation.homewizard.com/docs/changelog",
+      "source_note": "Which devices support version 2 comes from the page under more.",
+      "more": "https://api-documentation.homewizard.com/docs/introduction"
+    },
+    {
+      "id": "homey-node-22",
+      "api_id": "homey",
+      "api": "Homey: apps",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "node-fetch"
+      ],
+      "stops": "Homey apps run on Node.js 22 from Homey 12.9.0. Requests with node-fetch can fail with 'socket hang up'.",
+      "do": "Follow the upgrade guide.",
+      "source": "https://apps.developer.homey.app/upgrade-guides/node-22.md",
+      "source_note": "This starts when a Homey installs 12.9.0."
+    },
+    {
+      "id": "ideal-wero",
+      "api_id": "ideal-wero",
+      "api": "iDEAL",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "iDEAL",
+        "'ideal'",
+        "\"ideal\""
+      ],
+      "stops": "iDEAL is being replaced by Wero. Payments move over step by step from October 2026, and banks and payment providers want to finish by 31 December 2027 at the latest.",
+      "do": "Ask your payment provider what changes for you and when. You may have to change your own systems.",
+      "source": "https://www.betaalvereniging.nl/en/news/next-phase-of-ideal-migration-to-wero-begins-in-october/",
+      "source_note": "The end of 2027 is a shared goal, not a date on which calls are refused."
+    },
+    {
+      "id": "logius-cor-api-v1",
+      "api_id": "logius",
+      "api": "Logius: COR API",
+      "announced": "2026-08-26",
+      "effective": null,
+      "look_for": [
+        "oinregister.logius.nl/api/v1"
+      ],
+      "stops": "Version 1 is being phased out. Version 2 has a new address, and old keys don't work there.",
+      "do": "Request new keys and move to version 2.",
+      "source": "https://www.logius.nl/actueel/nieuwe-versie-cor-api-beschikbaar-stap-over-op-api-v2",
+      "source_note": "Logius gives six months. Counted from the post, that ends around 26 February 2027."
+    },
+    {
+      "id": "mollie-create-report",
+      "api_id": "mollie",
+      "api": "Mollie: reports",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "report-validation-failed",
+        "downloadExpiresAt"
+      ],
+      "stops": "Creating a report no longer returns completedAt, downloadExpiresAt or _links.download when the report is already complete. The status reason report-validation-failed is now called validation-failed.",
+      "do": "Request the report itself to get these fields, and accept the new reason.",
+      "source": "https://docs.mollie.com/changelog/create-report-no-longer-returns-completion-details.md",
+      "source_note": "Mollie gives no date. The advice to request the report itself is ours."
+    },
+    {
+      "id": "mollie-methods-pricing",
+      "api_id": "mollie",
+      "api": "Mollie: payment methods",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "include=pricing",
+        "'pricing'",
+        "\"pricing\""
+      ],
+      "stops": "GET /methods and GET /methods/{id} no longer return prices, also with include=pricing.",
+      "do": "Use include=pricing on GET /methods/all.",
+      "source": "https://docs.mollie.com/changelog/pricing-information-removed-from-methods-api-endpoints.md",
+      "source_note": "Mollie gives no date, and says that this has already happened."
+    },
+    {
+      "id": "mollie-sofort-giropay",
+      "api_id": "mollie",
+      "api": "Mollie: payment methods",
+      "announced": null,
+      "effective": null,
+      "look_for": [
+        "sofort",
+        "giropay"
+      ],
+      "stops": "SOFORT and giropay can't be used for new payments. They still appear on old ones.",
+      "do": "Remove both from your checkout, but keep reading them on old payments.",
+      "source": "https://docs.mollie.com/changelog/mark-sofort-and-giropay-as-deprecated-payment-methods.md",
+      "source_note": "Mollie gives no date."
+    },
+    {
+      "id": "picqer-centimetres",
+      "api_id": "picqer",
+      "api": "Picqer: products and packagings",
+      "announced": "2026-12-03",
+      "effective": null,
+      "look_for": [
+        "\"length\"",
+        "\"width\"",
+        "\"height\""
+      ],
+      "stops": "The fields length, width and height in centimetres will be deprecated. No date is given.",
+      "do": "Use length_mm, width_mm and height_mm.",
+      "source": "https://picqer.com/en/api/changelog"
+    },
+    {
+      "id": "postnl-v4-international-barcode",
+      "api_id": "postnl",
+      "api": "PostNL: barcode, V4",
+      "announced": "2026-03-10",
+      "effective": null,
+      "look_for": [
+        "/shipment/v1_1/barcode"
+      ],
+      "stops": "For V4, requesting an international barcode through the Barcode API is no longer supported. PostNL gives no separate date.",
+      "do": "Request the label without a barcode and use the one PostNL returns. Its first letters differ, and tracking parcels outside the EU needs the status API's Reference method.",
+      "source": "https://developer.postnl.nl/operational-status/changelog/"
+    },
+    {
+      "id": "sendcloud-renamed-prices",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: tracking and shipments",
+      "announced": "2026-07-06",
+      "effective": null,
+      "look_for": [
+        "/parcels/tracking",
+        "/dsf/tickets/requested-data",
+        "selling_price",
+        "carrier.last_mile"
+      ],
+      "stops": "Three fields will be removed later: price in tracked parcels, selling_price in support tickets, and carrier.last_mile in shipments.",
+      "do": "Use price_per_item, selling_price_per_item and carrier.operating_carrier.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "source_note": "No end dates given. carrier.last_mile was added to this list on 23 October 2026. The field last_mile in returns and shipping options stays."
+    },
+    {
+      "id": "sendcloud-zonos",
+      "api_id": "sendcloud",
+      "api": "Sendcloud: shipments to the US",
+      "announced": "2026-12-21",
+      "effective": null,
+      "look_for": [
+        "/api/v3/shipments",
+        "customs_information"
+      ],
+      "stops": "Postal parcels to the US and Puerto Rico with a customs value under 2,500 dollars need your Zonos organisation ID.",
+      "do": "Send customs_information.zonos_organization_id, and zonos_catalog_item_id for each item.",
+      "source": "https://sendcloud.dev/api/v3/changelog.md",
+      "more": "https://developer.postnl.nl/operational-status/changelog/",
+      "source_note": "Sendcloud doesn't say from when parcels are refused. PostNL starts on 13 January 2027."
+    }
   ]
 }

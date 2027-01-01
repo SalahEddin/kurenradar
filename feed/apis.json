@@ -1,0 +1,784 @@
+{
+  "about": "Official APIs that Kurenradar follows. Being on this list doesn't mean that a company takes part.",
+  "apis": [
+    {
+      "id": "afas",
+      "company": "AFAS",
+      "api": "Profit REST and SOAP services",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Bookkeeping, payroll and CRM",
+      "docs": "https://docs.afas.help/"
+    },
+    {
+      "id": "basecone",
+      "company": "Basecone (Wolters Kluwer)",
+      "api": "Basecone API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Processing invoices and receipts",
+      "docs": "https://developers.basecone.com/"
+    },
+    {
+      "id": "e-boekhouden",
+      "company": "e-Boekhouden.nl",
+      "api": "REST API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Bookkeeping",
+      "docs": "https://api.e-boekhouden.nl/scalar/",
+      "version": "v1"
+    },
+    {
+      "id": "exact-online",
+      "company": "Exact",
+      "api": "Exact Online REST and XML APIs",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Bookkeeping, invoices and orders",
+      "docs": "https://support.exactonline.com/community/s/knowledge-base"
+    },
+    {
+      "id": "informer",
+      "company": "Informer",
+      "api": "InformerOnline API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Invoices and bookkeeping",
+      "docs": "https://api.informer.eu/docs/"
+    },
+    {
+      "id": "jortt",
+      "company": "Jortt",
+      "api": "Jortt API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Invoices and bookkeeping",
+      "docs": "https://developer.jortt.nl",
+      "version": "v5"
+    },
+    {
+      "id": "moneybird",
+      "company": "Moneybird",
+      "api": "Moneybird API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Invoices, contacts and bookkeeping",
+      "docs": "https://developer.moneybird.com",
+      "version": "v2"
+    },
+    {
+      "id": "peppol",
+      "company": "OpenPeppol",
+      "api": "Peppol network",
+      "sector": "accounting",
+      "country": "EU",
+      "what_for": "Electronic invoices",
+      "docs": "https://peppol.org/"
+    },
+    {
+      "id": "snelstart",
+      "company": "SnelStart",
+      "api": "B2B API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Bookkeeping",
+      "docs": "https://b2bapi-developer.snelstart.nl/"
+    },
+    {
+      "id": "visma",
+      "company": "Visma",
+      "api": "eAccounting and Visma.net APIs",
+      "sector": "accounting",
+      "country": "NO",
+      "what_for": "Bookkeeping and ERP",
+      "docs": "https://developer.visma.com/"
+    },
+    {
+      "id": "reeleezee",
+      "company": "Visma Reeleezee",
+      "api": "Reeleezee REST API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Invoices and bookkeeping",
+      "docs": "https://portal.reeleezee.nl/api/v1/help",
+      "version": "v1"
+    },
+    {
+      "id": "wefact",
+      "company": "WeFact",
+      "api": "WeFact API",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Invoices and hosting",
+      "docs": "https://developer.wefact.com",
+      "version": "2.6.5"
+    },
+    {
+      "id": "twinfield",
+      "company": "Wolters Kluwer",
+      "api": "Twinfield web services",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Bookkeeping",
+      "docs": "https://developers.twinfield.com/documentation"
+    },
+    {
+      "id": "yuki",
+      "company": "Yuki",
+      "api": "SOAP web services",
+      "sector": "accounting",
+      "country": "NL",
+      "what_for": "Bookkeeping",
+      "docs": "https://api.yukiworks.nl/ws/Sales.asmx"
+    },
+    {
+      "id": "bag",
+      "company": "Kadaster",
+      "api": "BAG API Individuele Bevragingen",
+      "sector": "address",
+      "country": "NL",
+      "what_for": "Addresses and buildings",
+      "docs": "https://lvbag.github.io/BAG-API/",
+      "version": "v2"
+    },
+    {
+      "id": "pdok",
+      "company": "PDOK (Kadaster)",
+      "api": "Map services and OGC APIs",
+      "sector": "address",
+      "country": "NL",
+      "what_for": "Maps and geographic data",
+      "docs": "https://api.pdok.nl/"
+    },
+    {
+      "id": "postcode-eu",
+      "company": "Postcode.nl",
+      "api": "Postcode.eu API",
+      "sector": "address",
+      "country": "NL",
+      "what_for": "Address checks",
+      "docs": "https://developer.postcode.eu/documentation"
+    },
+    {
+      "id": "postcodeapi-nu",
+      "company": "PostcodeAPI.nu",
+      "api": "Postcode API",
+      "sector": "address",
+      "country": "NL",
+      "what_for": "Address checks",
+      "docs": "https://www.postcodeapi.nu/",
+      "version": "v3"
+    },
+    {
+      "id": "abn-amro",
+      "company": "ABN AMRO",
+      "api": "ABN AMRO APIs",
+      "sector": "banking",
+      "country": "NL",
+      "what_for": "Accounts and payments",
+      "docs": "https://developer.abnamro.com/"
+    },
+    {
+      "id": "bunq",
+      "company": "bunq",
+      "api": "bunq API",
+      "sector": "banking",
+      "country": "NL",
+      "what_for": "Accounts and payments",
+      "docs": "https://doc.bunq.com",
+      "version": "v1"
+    },
+    {
+      "id": "ing",
+      "company": "ING",
+      "api": "ING Open Banking APIs",
+      "sector": "banking",
+      "country": "NL",
+      "what_for": "Accounts and payments",
+      "docs": "https://developer.ing.com/openbanking/"
+    },
+    {
+      "id": "rabobank",
+      "company": "Rabobank",
+      "api": "Rabobank APIs",
+      "sector": "banking",
+      "country": "NL",
+      "what_for": "Accounts and payments",
+      "docs": "https://developer.rabobank.nl/"
+    },
+    {
+      "id": "gripp",
+      "company": "Gripp",
+      "api": "Gripp API",
+      "sector": "crm",
+      "country": "NL",
+      "what_for": "Projects, hours and invoices",
+      "docs": "https://api.gripp.com/public/api3.php",
+      "version": "v3"
+    },
+    {
+      "id": "simplicate",
+      "company": "Simplicate",
+      "api": "Simplicate API",
+      "sector": "crm",
+      "country": "NL",
+      "what_for": "Projects, hours and customers",
+      "docs": "https://developer.simplicate.com/"
+    },
+    {
+      "id": "teamleader",
+      "company": "Teamleader",
+      "api": "Focus API",
+      "sector": "crm",
+      "country": "BE",
+      "what_for": "Customers, quotes and invoices",
+      "docs": "https://developer.focus.teamleader.eu"
+    },
+    {
+      "id": "trengo",
+      "company": "Trengo",
+      "api": "Trengo REST API",
+      "sector": "crm",
+      "country": "NL",
+      "what_for": "Customer messages, tickets and contacts",
+      "docs": "https://developers.trengo.com",
+      "version": "v2"
+    },
+    {
+      "id": "entsoe",
+      "company": "ENTSO-E",
+      "api": "Transparency Platform API",
+      "sector": "energy",
+      "country": "EU",
+      "what_for": "Day-ahead electricity prices",
+      "docs": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12784099471764-Reference-Documentation"
+    },
+    {
+      "id": "ep-online",
+      "company": "RVO",
+      "api": "EP-Online",
+      "sector": "energy",
+      "country": "NL",
+      "what_for": "Energy labels of buildings",
+      "docs": "https://public.ep-online.nl/swagger/index.html",
+      "version": "v5"
+    },
+    {
+      "id": "tennet",
+      "company": "TenneT",
+      "api": "TenneT API",
+      "sector": "energy",
+      "country": "NL",
+      "what_for": "Electricity grid and imbalance prices",
+      "docs": "https://developer.tennet.eu/"
+    },
+    {
+      "id": "tibber",
+      "company": "Tibber",
+      "api": "Tibber GraphQL API",
+      "sector": "energy",
+      "country": "NO",
+      "what_for": "Prices and energy use",
+      "docs": "https://developer.tibber.com/"
+    },
+    {
+      "id": "cbs",
+      "company": "CBS",
+      "api": "StatLine OData",
+      "sector": "government",
+      "country": "NL",
+      "what_for": "Statistics",
+      "docs": "https://www.cbs.nl/nl-nl/onze-diensten/open-data/statline-als-open-data",
+      "version": "OData 3 and 4"
+    },
+    {
+      "id": "data-overheid",
+      "company": "data.overheid.nl",
+      "api": "CKAN API",
+      "sector": "government",
+      "country": "NL",
+      "what_for": "Catalogue of open data",
+      "docs": "https://data.overheid.nl/"
+    },
+    {
+      "id": "api-register",
+      "company": "developer.overheid.nl",
+      "api": "API register",
+      "sector": "government",
+      "country": "NL",
+      "what_for": "Overview of government APIs",
+      "docs": "https://developer.overheid.nl/",
+      "version": "v1"
+    },
+    {
+      "id": "duo",
+      "company": "DUO",
+      "api": "Open onderwijsdata",
+      "sector": "government",
+      "country": "NL",
+      "what_for": "Schools and student numbers",
+      "docs": "https://duo.nl/open_onderwijsdata/"
+    },
+    {
+      "id": "kvk",
+      "company": "KVK",
+      "api": "Handelsregister APIs",
+      "sector": "government",
+      "country": "NL",
+      "what_for": "Company data from the trade register",
+      "docs": "https://developers.kvk.nl/documentation",
+      "version": "Zoeken v2"
+    },
+    {
+      "id": "logius",
+      "company": "Logius",
+      "api": "Digipoort, DigiD, COR API, Berichtenbox and more",
+      "sector": "government",
+      "country": "NL",
+      "what_for": "Government messaging and login",
+      "docs": "https://www.logius.nl/onze-dienstverlening"
+    },
+    {
+      "id": "tweede-kamer",
+      "company": "Tweede Kamer",
+      "api": "OData and SyncFeed APIs",
+      "sector": "government",
+      "country": "NL",
+      "what_for": "Documents, votes and members of parliament",
+      "docs": "https://opendata.tweedekamer.nl/documentatie/odata-api",
+      "version": "OData v5"
+    },
+    {
+      "id": "transip",
+      "company": "TransIP",
+      "api": "TransIP REST API",
+      "sector": "hosting",
+      "country": "NL",
+      "what_for": "Domains, DNS and servers",
+      "docs": "https://api.transip.nl/rest/docs.html",
+      "version": "v6"
+    },
+    {
+      "id": "loket",
+      "company": "Loket.nl",
+      "api": "Loket REST API",
+      "sector": "hr",
+      "country": "NL",
+      "what_for": "Payroll and employees",
+      "docs": "https://developer.loket.nl"
+    },
+    {
+      "id": "recruitee",
+      "company": "Tellent",
+      "api": "Tellent Recruitee ATS and Careers Site APIs",
+      "sector": "hr",
+      "country": "NL",
+      "what_for": "Jobs and candidates",
+      "docs": "https://docs.recruitee.com"
+    },
+    {
+      "id": "nmbrs",
+      "company": "Visma Nmbrs",
+      "api": "SOAP API",
+      "sector": "hr",
+      "country": "NL",
+      "what_for": "Payroll and employees",
+      "docs": "https://api.nmbrs.nl/soap/v3/CompanyService.asmx",
+      "version": "v3"
+    },
+    {
+      "id": "amazon-sp-api",
+      "company": "Amazon",
+      "api": "Selling Partner API",
+      "sector": "marketplace",
+      "country": "US",
+      "what_for": "Orders and listings on amazon.nl",
+      "docs": "https://developer-docs.amazon/sp-api/"
+    },
+    {
+      "id": "bol-retailer",
+      "company": "bol",
+      "api": "Retailer API",
+      "sector": "marketplace",
+      "country": "NL",
+      "what_for": "Offers, orders and shipments for sellers",
+      "docs": "https://api.bol.com/retailer/public/Retailer-API/",
+      "version": "v10; offers and subscriptions v11"
+    },
+    {
+      "id": "channable",
+      "company": "Channable",
+      "api": "Order connection API",
+      "sector": "marketplace",
+      "country": "NL",
+      "what_for": "Feeds and marketplace orders",
+      "docs": "https://api.channable.com/v1/docs",
+      "version": "v1 and v2"
+    },
+    {
+      "id": "channelengine",
+      "company": "ChannelEngine",
+      "api": "Merchant and Channel API",
+      "sector": "marketplace",
+      "country": "NL",
+      "what_for": "Marketplace orders and products",
+      "docs": "https://github.com/channelengine/merchant-api-client-php"
+    },
+    {
+      "id": "marktplaats",
+      "company": "Marktplaats",
+      "api": "Marktplaats API",
+      "sector": "marketplace",
+      "country": "NL",
+      "what_for": "Ads for business sellers",
+      "docs": "https://api.marktplaats.nl/docs/v1/index.html",
+      "version": "v1"
+    },
+    {
+      "id": "budbee",
+      "company": "Budbee (Instabee)",
+      "api": "Budbee API",
+      "sector": "parcels",
+      "country": "SE",
+      "what_for": "Home and locker delivery",
+      "docs": "https://developer.budbee.com/"
+    },
+    {
+      "id": "dhl-ecommerce-nl",
+      "company": "DHL eCommerce NL",
+      "api": "My DHL Parcel API",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Labels, pickup points and tracking",
+      "docs": "https://api-gw.dhlparcel.nl/docs/"
+    },
+    {
+      "id": "dpd-nl",
+      "company": "DPD Nederland",
+      "api": "Shipper Webservices",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Labels and tracking",
+      "docs": "https://integrations.dpd.nl/"
+    },
+    {
+      "id": "gls-nl",
+      "company": "GLS Netherlands",
+      "api": "Label and tracking APIs",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Labels and tracking",
+      "docs": "https://api-portal.gls.nl/"
+    },
+    {
+      "id": "myparcel",
+      "company": "MyParcel",
+      "api": "MyParcel API",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Labels for several carriers",
+      "docs": "https://developer.myparcel.nl/api-reference/"
+    },
+    {
+      "id": "nshift-transsmart",
+      "company": "nShift",
+      "api": "Transsmart API",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Shipping software for many carriers",
+      "docs": "https://devdocs.transsmart.com/"
+    },
+    {
+      "id": "postnl",
+      "company": "PostNL",
+      "api": "Shipping, labelling and status APIs",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Labels, barcodes and tracking",
+      "docs": "https://developer.postnl.nl/",
+      "version": "V2 and V4"
+    },
+    {
+      "id": "sendcloud",
+      "company": "Sendcloud",
+      "api": "Sendcloud API",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Labels, returns and tracking for many carriers",
+      "docs": "https://sendcloud.dev/",
+      "version": "v3"
+    },
+    {
+      "id": "trunkrs",
+      "company": "Trunkrs",
+      "api": "Trunkrs API",
+      "sector": "parcels",
+      "country": "NL",
+      "what_for": "Same-day and evening delivery",
+      "docs": "https://docs.trunkrs.nl/"
+    },
+    {
+      "id": "adyen-checkout",
+      "company": "Adyen",
+      "api": "Checkout API",
+      "sector": "payments",
+      "country": "NL",
+      "what_for": "Online payments",
+      "docs": "https://docs.adyen.com",
+      "version": "v72"
+    },
+    {
+      "id": "buckaroo",
+      "company": "Buckaroo",
+      "api": "Buckaroo API",
+      "sector": "payments",
+      "country": "NL",
+      "what_for": "Online payments and subscriptions",
+      "docs": "https://docs.buckaroo.io"
+    },
+    {
+      "id": "ideal-wero",
+      "company": "EPI and the Dutch Payments Association",
+      "api": "iDEAL and Wero",
+      "sector": "payments",
+      "country": "NL",
+      "what_for": "The move from iDEAL to Wero",
+      "docs": "https://www.betaalvereniging.nl/en/"
+    },
+    {
+      "id": "mollie",
+      "company": "Mollie",
+      "api": "Mollie API",
+      "sector": "payments",
+      "country": "NL",
+      "what_for": "Payments, refunds and subscriptions",
+      "docs": "https://docs.mollie.com",
+      "version": "v2"
+    },
+    {
+      "id": "multisafepay",
+      "company": "MultiSafepay",
+      "api": "MultiSafepay API",
+      "sector": "payments",
+      "country": "NL",
+      "what_for": "Online and in-store payments",
+      "docs": "https://docs.multisafepay.com"
+    },
+    {
+      "id": "pay-nl",
+      "company": "Pay.",
+      "api": "TGU Order API",
+      "sector": "payments",
+      "country": "NL",
+      "what_for": "Online payments",
+      "docs": "https://developer.pay.nl"
+    },
+    {
+      "id": "webwinkelkeur",
+      "company": "WebwinkelKeur",
+      "api": "WebwinkelKeur API",
+      "sector": "reviews",
+      "country": "NL",
+      "what_for": "Reviews and invitations",
+      "docs": "https://docs.webwinkelkeur.nl/"
+    },
+    {
+      "id": "homey",
+      "company": "Athom",
+      "api": "Homey Apps SDK and Web API",
+      "sector": "smarthome",
+      "country": "NL",
+      "what_for": "Apps for the Homey smart home hub",
+      "docs": "https://apps.developer.homey.app/"
+    },
+    {
+      "id": "homewizard",
+      "company": "HomeWizard",
+      "api": "Energy local API",
+      "sector": "smarthome",
+      "country": "NL",
+      "what_for": "Energy meters and plugs at home",
+      "docs": "https://api-documentation.homewizard.com/",
+      "version": "2.3.0"
+    },
+    {
+      "id": "goedgepickt",
+      "company": "GoedGepickt",
+      "api": "GoedGepickt REST API",
+      "sector": "stock",
+      "country": "NL",
+      "what_for": "Warehouse and orders",
+      "docs": "https://help.goedgepickt.nl/article/sofq2vn34y-goedgepickt-restful-api"
+    },
+    {
+      "id": "monta",
+      "company": "Monta",
+      "api": "Monta REST API",
+      "sector": "stock",
+      "country": "NL",
+      "what_for": "Fulfilment and stock",
+      "docs": "https://api-v6.monta.nl/index.html",
+      "version": "v6"
+    },
+    {
+      "id": "picqer",
+      "company": "Picqer",
+      "api": "Picqer API",
+      "sector": "stock",
+      "country": "NL",
+      "what_for": "Warehouse, orders and stock",
+      "docs": "https://picqer.com/en/api",
+      "version": "v1"
+    },
+    {
+      "id": "bird",
+      "company": "Bird (MessageBird)",
+      "api": "Bird API",
+      "sector": "telecom",
+      "country": "NL",
+      "what_for": "Text messages, WhatsApp and calls",
+      "docs": "https://docs.bird.com/"
+    },
+    {
+      "id": "cm-com",
+      "company": "CM.com",
+      "api": "Messaging and voice APIs",
+      "sector": "telecom",
+      "country": "NL",
+      "what_for": "Text messages, WhatsApp and calls",
+      "docs": "https://developers.cm.com/"
+    },
+    {
+      "id": "kpn",
+      "company": "KPN",
+      "api": "KPN Developer APIs",
+      "sector": "telecom",
+      "country": "NL",
+      "what_for": "Messaging and network services",
+      "docs": "https://developer.kpn.com/"
+    },
+    {
+      "id": "spryng",
+      "company": "Spryng",
+      "api": "SMS API",
+      "sector": "telecom",
+      "country": "NL",
+      "what_for": "Text messages",
+      "docs": "https://docs.spryngsms.com/"
+    },
+    {
+      "id": "ndw",
+      "company": "NDW",
+      "api": "Traffic open data",
+      "sector": "transport",
+      "country": "NL",
+      "what_for": "Traffic, roadworks and travel times",
+      "docs": "https://opendata.ndw.nu/"
+    },
+    {
+      "id": "ns",
+      "company": "Nederlandse Spoorwegen",
+      "api": "NS API",
+      "sector": "transport",
+      "country": "NL",
+      "what_for": "Departures, disruptions and prices",
+      "docs": "https://apiportal.ns.nl/"
+    },
+    {
+      "id": "ovapi",
+      "company": "OVapi",
+      "api": "GTFS and live departures",
+      "sector": "transport",
+      "country": "NL",
+      "what_for": "Public transport timetables",
+      "docs": "https://gtfs.ovapi.nl/nl/"
+    },
+    {
+      "id": "rdw",
+      "company": "RDW",
+      "api": "Open data",
+      "sector": "transport",
+      "country": "NL",
+      "what_for": "Vehicles and licence plates",
+      "docs": "https://opendata.rdw.nl/"
+    },
+    {
+      "id": "tomtom",
+      "company": "TomTom",
+      "api": "Maps, routing and traffic APIs",
+      "sector": "transport",
+      "country": "NL",
+      "what_for": "Maps and routes",
+      "docs": "https://docs.tomtom.com/"
+    },
+    {
+      "id": "buienradar",
+      "company": "Buienradar",
+      "api": "Free weather data",
+      "sector": "weather",
+      "country": "NL",
+      "what_for": "Weather now and the next days",
+      "docs": "https://www.buienradar.nl/overbuienradar/gratis-weerdata",
+      "version": "2.0"
+    },
+    {
+      "id": "knmi",
+      "company": "KNMI",
+      "api": "KNMI Data Platform",
+      "sector": "weather",
+      "country": "NL",
+      "what_for": "Weather data and warnings",
+      "docs": "https://developer.dataplatform.knmi.nl/"
+    },
+    {
+      "id": "adobe-commerce",
+      "company": "Adobe",
+      "api": "Adobe Commerce and Magento web APIs",
+      "sector": "webshop",
+      "country": "US",
+      "what_for": "Webshops on Magento",
+      "docs": "https://developer.adobe.com/commerce/webapi/",
+      "version": "2.4.9"
+    },
+    {
+      "id": "ccv-shop",
+      "company": "CCV Shop",
+      "api": "CCV Shop API",
+      "sector": "webshop",
+      "country": "NL",
+      "what_for": "Webshops, products and orders",
+      "docs": "https://demo.ccvshop.nl/API/Docs/",
+      "version": "v1"
+    },
+    {
+      "id": "lightspeed-ecom",
+      "company": "Lightspeed",
+      "api": "eCom (C-Series) API",
+      "sector": "webshop",
+      "country": "CA",
+      "what_for": "Webshops, products and orders",
+      "docs": "https://developers.lightspeedhq.com/ecom/introduction/introduction/"
+    },
+    {
+      "id": "shopify",
+      "company": "Shopify",
+      "api": "Admin, Storefront and other APIs",
+      "sector": "webshop",
+      "country": "CA",
+      "what_for": "Webshops, orders and apps",
+      "docs": "https://shopify.dev/docs/api",
+      "version": "2027-01"
+    },
+    {
+      "id": "woocommerce",
+      "company": "WooCommerce",
+      "api": "WooCommerce REST API and webhooks",
+      "sector": "webshop",
+      "country": "US",
+      "what_for": "Webshops on WordPress",
+      "docs": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+      "version": "wc/v3"
+    }
+  ]
+}

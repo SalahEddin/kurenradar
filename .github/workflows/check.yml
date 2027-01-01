@@ -11,4 +11,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - run: uv run --with awesomeversion python tools/check_breaks.py
+      - run: uv run python tools/check_changes.py
+      - run: uv run python tools/update_readme.py --check
       - run: uv run --with awesomeversion --with pytest pytest -q tests

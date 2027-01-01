@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurenradar: API changes at Dutch companies and services</title>
+  <meta name="description" content="A dated list of announced changes to the APIs of Dutch companies and services. Every change links to its source.">
+  <meta property="og:title" content="Kurenradar: which API changes are about to break your integration?">
+  <meta property="og:description" content="$total changes at $changed of the $followed official APIs we follow. Every change links to its source.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://salaheddin.github.io/kurenradar/">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="feed/changes.json" title="Every change">
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/inter-400.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/inter-500.woff2') format('woff2');
+    }
+
+    :root {
+      --bg: #212630;
+      --ink: #f4f5f8;
+      --white: #ffffff;
+      --muted-open: #aab2be;
+      --muted-body: #aeb6c2;
+      --muted-nav: #99a3b1;
+      --muted-desc: #9ea8b5;
+      --muted-index: #8f99a7;
+      --muted-ha: #98a3b1;
+      --muted-footer: #a4afbd;
+      --muted-tag: #8e99a7;
+      --orange: #ffa517;
+      --orange-link: #e89b2e;
+      --rule-entry: #383e49;
+      --border-chip: #3d4450;
+      --border-copy: #3b424e;
+      --bg-code: #2c333e;
+      --border-code: #4c5461;
+      --border-json: #303641;
+      --rule-footer: #303742;
+      --border-ha: #39414d;
+      --bg-logo: #343b46;
+      --border-logo: #4b5462;
+      --radar-blue: #145388;
+      --radar-ring-1: #6f8ca8;
+      --radar-ring-2: #8aa3bb;
+      --col-w: 83.5%;
+      --wide-w: 90%;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .search-input:focus-visible {
+      outline: none;
+    }
+
+    .search-box:focus-within {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .unseen {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Containers */
+    .wide-wrap {
+      width: var(--wide-w);
+      max-width: 1296px;
+      margin: 0 auto;
+    }
+
+    .col-wrap {
+      width: var(--col-w);
+      max-width: 1202px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--bg-logo);
+      border: 1px solid var(--border-logo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .site-nav a {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-nav);
+      transition: color 150ms ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--ink);
+    }
+
+    /* Logo radar sweep animation */
+    .radar-sweep-group {
+      transform-origin: 128px 128px;
+      animation: radarSweep 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .radar-dot {
+      transform-origin: 169px 79px;
+      opacity: 0;
+      animation: radarDotAppear 180ms ease-out 460ms forwards;
+    }
+
+    @keyframes radarSweep {
+      0% {
+        transform: rotate(-90deg);
+      }
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes radarDotAppear {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Opening */
+    .opening {
+      padding-top: 66px;
+      padding-bottom: 64px;
+    }
+
+    .headline-mask {
+      overflow: hidden;
+    }
+
+    .opening h1 {
+      margin: 0;
+      font-size: 48px;
+      line-height: 56px;
+      font-weight: 500;
+      letter-spacing: -1.4px;
+      color: var(--ink);
+      transform: translateY(100%);
+      animation: revealBaseline 500ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+    }
+
+    @keyframes revealBaseline {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .opening-sub {
+      margin: 18px 0 0 0;
+      max-width: 740px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--muted-open);
+      opacity: 0;
+      animation: fadeInSimple 300ms ease 250ms forwards;
+    }
+
+    .opening-counts {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 48px;
+      font-size: 16px;
+      line-height: 22px;
+      color: var(--muted-open);
+      opacity: 0;
+      animation: fadeInSimple 300ms ease 250ms forwards;
+    }
+
+    .opening-counts p {
+      margin: 0;
+    }
+
+    .count-num {
+      color: var(--orange);
+      font-weight: 500;
+    }
+
+    @keyframes fadeInSimple {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Coming up / Toolbar */
+    .coming-up {
+      padding-top: 0;
+    }
+
+    .toolbar {
+      opacity: 0;
+      animation: fadeInSimple 250ms ease 450ms forwards;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 40px;
+      background-color: var(--bg);
+      border: 1px solid var(--border-chip);
+      border-radius: 6px;
+      padding: 0 12px;
+      transition: border-color 150ms ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--border-code);
+    }
+
+    .search-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted-open);
+    }
+
+    .filter-rows {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 32px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 4px 9px;
+      background-color: transparent;
+      border: 1px solid var(--border-chip);
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-open);
+      transition: border-color 120ms ease, color 120ms ease, transform 100ms ease, background-color 120ms ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-code);
+      color: var(--ink);
+    }
+
+    .chip:active {
+      transform: translateY(1px);
+    }
+
+    .chip.is-active {
+      background-color: var(--white);
+      border-color: var(--white);
+      color: var(--bg);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.07);
+    }
+
+    .chip.is-active:hover {
+      color: var(--bg);
+    }
+
+    .chip-extra {
+      display: none;
+    }
+
+    .filter-group.is-expanded .chip-extra {
+      display: inline-flex;
+    }
+
+    /* Entry list */
+    .entry-list {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .entry {
+      position: relative;
+      padding-top: 20px;
+    }
+
+    .entry-rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-entry);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .entry.is-drawn .entry-rule {
+      transform: scaleX(1);
+      transition: transform 350ms linear;
+    }
+
+    .entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .entry-date {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink);
+    }
+
+    .entry-tag {
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted-tag);
+      flex-shrink: 0;
+      padding-left: 24px;
+    }
+
+    .entry-api {
+      margin: 6px 0 0 0;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink);
+    }
+
+    .entry-body {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--muted-body);
+    }
+
+    .entry-body p {
+      margin: 0;
+    }
+
+    .entry-body,
+    .entry-search code {
+      overflow-wrap: anywhere;
+    }
+
+    .entry-body p + p {
+      margin-top: 4px;
+    }
+
+    .entry-search {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted-desc);
+    }
+
+    .entry-search code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-open);
+    }
+
+    .entry-source-row {
+      margin-top: 14px;
+    }
+
+    .entry-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--orange-link);
+      position: relative;
+    }
+
+    .entry-source-text {
+      position: relative;
+    }
+
+    .entry-source-text::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--orange-link);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+
+    .entry-source:hover .entry-source-text::after,
+    .entry-source:focus-visible .entry-source-text::after {
+      transform: scaleX(1);
+    }
+
+    .entry-link {
+      color: var(--orange-link);
+    }
+
+    .entry-link:hover {
+      text-decoration: underline;
+    }
+
+    .entry-source + .entry-source {
+      margin-left: 20px;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 28px 0;
+      border-top: 1px solid var(--rule-entry);
+      color: var(--muted-desc);
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    /* Section headings */
+    .section-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Check your own code */
+    .check-code {
+      margin-top: 112px;
+      display: grid;
+      grid-template-columns: 36% 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .check-desc {
+      margin: 12px 0 0 0;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-desc);
+    }
+
+    .json-files {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .json-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-json);
+      border-radius: 8px;
+      background-color: transparent;
+      transition: border-color 150ms ease;
+    }
+
+    .json-box:hover {
+      border-color: var(--border-code);
+    }
+
+    .json-icon {
+      color: var(--muted-open);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .json-name {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--muted-open);
+    }
+
+    .json-desc {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--muted-index);
+    }
+
+    .code-panel {
+      position: relative;
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-chip);
+      border-radius: 8px;
+      padding: 18px 20px;
+      transition: border-color 400ms ease;
+    }
+
+    .code-panel.is-inview {
+      border-color: var(--border-code);
+    }
+
+    .code-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-chip);
+      font-size: 10px;
+      line-height: 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--muted-open);
+    }
+
+    .action-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--orange);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 8px 12px;
+      background-color: var(--white);
+      border: 1px solid var(--border-copy);
+      border-radius: 7px;
+      color: var(--bg);
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 400;
+      transition: transform 120ms ease, opacity 150ms ease;
+    }
+
+    .copy-btn:active {
+      transform: translateY(1px);
+    }
+
+    .prompt-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--muted-open);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* What we follow */
+    .what-we-follow {
+      margin-top: 128px;
+    }
+
+    .follow-desc {
+      margin: 12px 0 0 0;
+      max-width: 620px;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-desc);
+    }
+
+    .api-index {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 48px;
+    }
+
+    .api-col {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+
+    .api-col.is-inview {
+      opacity: 1;
+    }
+
+    .api-kind-title {
+      margin: 0 0 12px 0;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted-open);
+    }
+
+    .api-kind-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .api-kind-list li {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-index);
+    }
+
+    .follow-note {
+      margin: 42px 0 0 0;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-open);
+    }
+
+    /* Process */
+    .process {
+      margin-top: 116px;
+    }
+
+    .process-steps {
+      margin: 26px 0 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px 40px;
+    }
+
+    .process-steps li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-open);
+    }
+
+    .step-num {
+      color: var(--ink);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .process-mistake {
+      margin: 32px 0 0 0;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-open);
+    }
+
+    .process-mistake a {
+      color: var(--orange-link);
+      position: relative;
+    }
+
+    .process-mistake a:hover {
+      text-decoration: underline;
+    }
+
+    /* For Home Assistant */
+    .home-assistant {
+      margin-top: 96px;
+    }
+
+    .ha-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+    }
+
+    .ha-tile {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      border: 1px solid var(--border-ha);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ha-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background-color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ha-text p {
+      margin: 10px 0 0 0;
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--muted-ha);
+    }
+
+    .ha-photo-wrap {
+      margin-top: 18px;
+      width: 100%;
+      height: 24px;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .ha-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.72;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ha-photo.is-inview {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 88px;
+    }
+
+    .footer-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-footer);
+    }
+
+    .footer-inner {
+      padding: 24px 0 56px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--muted-footer);
+    }
+
+    .footer-left p {
+      margin: 0;
+    }
+
+    .footer-left p + p {
+      margin-top: 6px;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .footer-brand {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--muted-open);
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    /* Responsive at 860px and below */
+    @media (max-width: 860px) {
+      .wide-wrap,
+      .col-wrap {
+        width: 88%;
+      }
+
+      .site-header {
+        height: auto;
+        padding: 18px 0 12px 0;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .site-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px 13px;
+      }
+
+      .site-nav a {
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .opening {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+
+      .opening h1 {
+        font-size: 34px;
+        line-height: 40px;
+        letter-spacing: -0.8px;
+      }
+
+      .filter-rows {
+        gap: 12px 16px;
+      }
+
+      .filter-group {
+        gap: 8px;
+      }
+
+      .chip {
+        font-size: 12px;
+        height: 28px;
+        padding: 3px 8px;
+      }
+
+      .entry-list {
+        gap: 28px;
+      }
+
+      .entry {
+        padding-top: 16px;
+      }
+
+      .entry-body {
+        font-size: 13px;
+        line-height: 21px;
+      }
+
+      .check-code {
+        margin-top: 76px;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .code-panel {
+        order: -1;
+      }
+
+      .prompt-pre {
+        font-size: 11px;
+        line-height: 17px;
+      }
+
+      .what-we-follow {
+        margin-top: 84px;
+      }
+
+      .api-index {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .process {
+        margin-top: 80px;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .home-assistant {
+        margin-top: 72px;
+      }
+
+      .ha-tile {
+        width: 72px;
+        height: 72px;
+      }
+
+      .site-footer {
+        margin-top: 72px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .footer-right {
+        align-items: flex-start;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .radar-sweep-group,
+      .radar-dot,
+      .opening h1,
+      .opening-sub,
+      .opening-counts,
+      .toolbar {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .entry-rule {
+        transform: scaleX(1) !important;
+        transition: none !important;
+      }
+
+      .api-col {
+        opacity: 1 !important;
+        transition: none !important;
+      }
+
+      .ha-photo {
+        clip-path: inset(0 0 0 0) !important;
+        transition: none !important;
+      }
+
+      .code-panel {
+        border-color: var(--border-code) !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <noscript><style>.toolbar { display: none; } .entry-rule { transform: none; } .api-col { opacity: 1; } .ha-photo { clip-path: none; }</style></noscript>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wide-wrap header-inner">
+      <a href="#top" class="brand" aria-label="Kurenradar home">
+        <span class="logo-tile" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="256" height="256" rx="56" fill="#145388"/>
+            <g class="radar-sweep-group">
+              <path d="M128 128V40.5A87.5 87.5 0 0 1 189.9 66.1Z" fill="#fff" opacity=".32"/>
+              <path d="M128 128V40.5" stroke="#fff" stroke-width="10"/>
+            </g>
+            <circle cx="128" cy="128" r="87.5" stroke="#fff" stroke-width="10"/>
+            <circle cx="128" cy="128" r="49" stroke="#fff" stroke-width="10"/>
+            <circle cx="128" cy="128" r="11.5" fill="#fff"/>
+            <circle class="radar-dot" cx="169" cy="79" r="20" fill="#ffb300" stroke="#145388" stroke-width="6"/>
+          </svg>
+        </span>
+        <span class="brand-name">Kurenradar</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#coming-up">Coming up</a>
+        <a href="#check-your-code">Check your code</a>
+        <a href="#what-we-follow">What we follow</a>
+        <a href="#for-home-assistant">For Home Assistant</a>
+        <a href="https://github.com/SalahEddin/kurenradar" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="opening col-wrap" aria-labelledby="page-headline">
+      <div class="headline-mask">
+        <h1 id="page-headline">Which API changes are about to break your integration?</h1>
+      </div>
+      <p class="opening-sub">A dated list of announced changes to the APIs of Dutch companies and services, and to others that Dutch webshops use. Every change links to its source.</p>
+      <div class="opening-counts">
+        <p><span class="count-num">$total</span> changes at <span class="count-num">$changed</span> of the $followed official APIs we follow.</p>
+        <p>Last checked on $checked.</p>
+      </div>
+    </section>
+
+    <section id="coming-up" class="coming-up col-wrap" aria-labelledby="coming-up-title">
+      <h2 id="coming-up-title" class="unseen">Coming up</h2>
+      <div class="toolbar">
+        <label class="search-box" for="api-search">
+          <span class="search-icons" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="256" height="256" rx="56" fill="#145388"/>
+            <g>
+              <path d="M128 128V40.5A87.5 87.5 0 0 1 189.9 66.1Z" fill="#fff" opacity=".32"/>
+              <path d="M128 128V40.5" stroke="#fff" stroke-width="10"/>
+            </g>
+            <circle cx="128" cy="128" r="87.5" stroke="#fff" stroke-width="10"/>
+            <circle cx="128" cy="128" r="49" stroke="#fff" stroke-width="10"/>
+            <circle cx="128" cy="128" r="11.5" fill="#fff"/>
+            <circle cx="169" cy="79" r="20" fill="#ffb300" stroke="#145388" stroke-width="6"/>
+          </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffa517" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+            </svg>
+          </span>
+          <input id="api-search" class="search-input" type="search" aria-label="Search for an API, a company or a piece of code" placeholder="Search for an API, a company or a piece of code" autocomplete="off">
+        </label>
+
+        <div class="filter-rows">
+          <div class="filter-group" id="kind-filters" role="group" aria-label="Filter by kind of service">
+$kinds
+          </div>
+
+          <div class="filter-group" id="period-filters" role="group" aria-label="Filter by period">
+            <button type="button" class="chip is-active" aria-pressed="true" data-period="next">Next three months</button>
+            <button type="button" class="chip" aria-pressed="false" data-period="past">Already changed</button>
+            <button type="button" class="chip" aria-pressed="false" data-period="later">Later or no date</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-list" id="entry-list">
+$entries
+
+        <div class="empty-state" id="empty-state" role="status">No announced changes match this filter.</div>
+      </div>
+    </section>
+
+    <section id="check-your-code" class="check-code col-wrap" aria-labelledby="check-code-title">
+      <div class="check-left">
+        <h2 id="check-code-title" class="section-title">
+          Check your own code
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ea8b5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </h2>
+        <p class="check-desc">Give this request to your coding agent, from inside your project. Check the answer yourself: in our tests, an earlier version raised a false alarm.</p>
+        <div class="json-files">
+          <a class="json-box" href="feed/changes.json">
+            <svg class="json-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="5 8 10 12 5 16"/>
+              <line x1="12" y1="16" x2="19" y2="16"/>
+            </svg>
+            <span>
+              <span class="json-name">changes.json</span>
+              <span class="json-desc">Every change, with its dates, source and what to do</span>
+            </span>
+          </a>
+          <a class="json-box" href="feed/apis.json">
+            <svg class="json-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="5 8 10 12 5 16"/>
+              <line x1="12" y1="16" x2="19" y2="16"/>
+            </svg>
+            <span>
+              <span class="json-name">apis.json</span>
+              <span class="json-desc">The APIs we follow, with their documentation</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="code-panel" id="code-panel">
+        <div class="code-panel-top">
+          <span class="action-pill">
+            <span class="action-pill-dot" aria-hidden="true"></span>
+            Action needed
+          </span>
+          <button type="button" class="copy-btn" id="copy-prompt-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copy-prompt-label">Copy</span>
+          </button>
+        </div>
+        <pre class="prompt-pre" id="agent-prompt">$request</pre>
+      </div>
+    </section>
+
+    <section id="what-we-follow" class="what-we-follow col-wrap" aria-labelledby="follow-title">
+      <h2 id="follow-title" class="section-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ea8b5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+          <path d="M4 5.5V21.5"/>
+        </svg>
+        What we follow
+      </h2>
+      <p class="follow-desc">$followed official APIs, by kind. Listed as plain text, without logos, because none of these companies takes part.</p>
+
+      <div class="api-index" id="api-index">
+$covered
+      </div>
+
+      <p class="follow-note">Some companies publish no changelog, so we can miss their changes. For Shopify, the list has only the dated changes that affect every version.</p>
+    </section>
+
+    <section class="process col-wrap" aria-labelledby="process-title">
+      <h2 id="process-title" class="section-title">How a change gets on the list</h2>
+      <ol class="process-steps">
+        <li><span class="step-num">1</span><span>Agents read the announcements, changelogs and specifications.</span></li>
+        <li><span class="step-num">2</span><span>Every entry is compared with its source.</span></li>
+        <li><span class="step-num">3</span><span>A person decides what gets published.</span></li>
+      </ol>
+      <p class="process-mistake">Found a mistake? <a href="https://github.com/SalahEddin/kurenradar/issues" target="_blank" rel="noopener noreferrer">Open an issue</a> with a link to the source.</p>
+    </section>
+
+    <section id="for-home-assistant" class="home-assistant col-wrap" aria-labelledby="ha-title">
+      <div class="ha-row">
+        <div class="ha-tile" aria-hidden="true">
+          <div class="ha-mark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 11L12 4l8 7v9H4z"/>
+              <path d="M9.5 20v-5a2.5 2.5 0 0 1 5 0v5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ha-text">
+          <h2 id="ha-title" class="section-title">For Home Assistant</h2>
+          <p><a class="entry-link" href="https://salaheddin.github.io/kurenradar-home-assistant/">A free integration</a> that shows an alert in Home Assistant when a connection you use breaks.</p>
+        </div>
+      </div>
+      <div class="ha-photo-wrap">
+        <img class="ha-photo" id="ha-photo" src="home-assistant.jpg" width="1536" height="307" loading="lazy" alt="">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wide-wrap">
+      <div class="footer-rule" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <div class="footer-left">
+          <p>An experiment, started in January 2027. Not affiliated with any company on this list. Always check the linked source before you change anything.</p>
+          <p>MIT License.</p>
+        </div>
+        <div class="footer-right">
+          <span class="footer-brand">Kurenradar</span>
+          <div class="footer-links">
+            <a href="https://salaheddin.github.io/kurenradar-home-assistant/">For Home Assistant</a>
+            <a href="https://github.com/SalahEddin/kurenradar" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Entry rule drawing: first 4 staggered on load, rest on scroll
+      var entries = Array.prototype.slice.call(document.querySelectorAll('.entry'));
+
+      // The page can be older than today, so work out the periods again. Same rule as tools/build_site.py
+      var DAY = 86400000;
+      var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+      var first = today.toISOString().slice(0, 10);
+      var last = new Date(today.getTime() + 92 * DAY).toISOString().slice(0, 10);
+
+      function periodOf(when) {
+        if (!when) return 'later';
+        if (when < first.slice(0, when.length)) return 'past';
+        return when <= last ? 'next' : 'later';
+      }
+
+      var ORDER = { next: 0, past: 1, later: 2 };
+      entries.forEach(function (el) { el.setAttribute('data-period', periodOf(el.getAttribute('data-date'))); });
+      entries.sort(function (a, b) {
+        var pa = a.getAttribute('data-period'), pb = b.getAttribute('data-period');
+        if (pa !== pb) return ORDER[pa] - ORDER[pb];
+        // '~' puts a month or a year after the days in it
+        var da = (a.getAttribute('data-date') || '9999') + '~', db = (b.getAttribute('data-date') || '9999') + '~';
+        if (da === db) return 0;
+        return (da < db ? -1 : 1) * (pa === 'past' ? -1 : 1);
+      });
+      var list = document.getElementById('entry-list');
+      entries.forEach(function (el) { list.insertBefore(el, document.getElementById('empty-state')); });
+      if (prefersReduced) {
+        entries.forEach(function (el) { el.classList.add('is-drawn'); });
+      } else {
+        entries.slice(0, 4).forEach(function (el, idx) {
+          setTimeout(function () {
+            el.classList.add('is-drawn');
+          }, 480 + idx * 60);
+        });
+
+        if ('IntersectionObserver' in window) {
+          var entryObserver = new IntersectionObserver(function (items) {
+            items.forEach(function (item) {
+              if (item.isIntersecting) {
+                item.target.classList.add('is-drawn');
+                entryObserver.unobserve(item.target);
+              }
+            });
+          }, { threshold: 0.1 });
+
+          entries.slice(4).forEach(function (el) {
+            entryObserver.observe(el);
+          });
+        } else {
+          entries.forEach(function (el) { el.classList.add('is-drawn'); });
+        }
+      }
+
+      // 2. Scroll reveals for code panel, API index columns, and Home Assistant photo
+      var codePanel = document.getElementById('code-panel');
+      var apiCols = Array.prototype.slice.call(document.querySelectorAll('.api-col'));
+      var haPhoto = document.getElementById('ha-photo');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        if (codePanel) codePanel.classList.add('is-inview');
+        apiCols.forEach(function (col) { col.classList.add('is-inview'); });
+        if (haPhoto) haPhoto.classList.add('is-inview');
+      } else {
+        var revealObserver = new IntersectionObserver(function (items) {
+          items.forEach(function (item) {
+            if (!item.isIntersecting) return;
+            if (item.target === codePanel) {
+              codePanel.classList.add('is-inview');
+              revealObserver.unobserve(codePanel);
+            } else if (item.target.id === 'api-index') {
+              apiCols.forEach(function (col, i) {
+                setTimeout(function () {
+                  col.classList.add('is-inview');
+                }, i * 50);
+              });
+              revealObserver.unobserve(item.target);
+            } else if (item.target === haPhoto) {
+              haPhoto.classList.add('is-inview');
+              revealObserver.unobserve(haPhoto);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        if (codePanel) revealObserver.observe(codePanel);
+        var apiIndex = document.getElementById('api-index');
+        if (apiIndex) revealObserver.observe(apiIndex);
+        if (haPhoto) revealObserver.observe(haPhoto);
+      }
+
+      // 3. Search & filter logic
+      var searchInput = document.getElementById('api-search');
+      var kindGroup = document.getElementById('kind-filters');
+      var periodGroup = document.getElementById('period-filters');
+      var toggleMoreBtn = document.getElementById('toggle-more-kinds');
+      var emptyState = document.getElementById('empty-state');
+
+      var activeKind = 'all';
+      var activePeriod = 'next';
+
+      var PERIODS = { next: 'Next three months', past: 'Already changed', later: 'Later or no date' };
+
+      function applyFilters() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var visibleCount = 0;
+        var elsewhere = {};
+
+        entries.forEach(function (entry) {
+          var kind = entry.getAttribute('data-kind') || '';
+          var period = entry.getAttribute('data-period') || 'next';
+          var text = entry.textContent.toLowerCase();
+
+          var matchKind = activeKind === 'all' || kind === activeKind;
+          var matchPeriod = period === activePeriod;
+          var matchQuery = !query || text.indexOf(query) !== -1;
+
+          if (matchKind && matchPeriod && matchQuery) {
+            entry.style.display = '';
+            entry.classList.add('is-drawn');
+            visibleCount++;
+          } else {
+            entry.style.display = 'none';
+            if (matchKind && matchQuery) elsewhere[period] = (elsewhere[period] || 0) + 1;
+          }
+        });
+
+        if (emptyState) {
+          var others = Object.keys(PERIODS).filter(function (p) { return elsewhere[p]; }).map(function (p) {
+            return elsewhere[p] + ' under "' + PERIODS[p] + '"';
+          });
+          emptyState.textContent = visibleCount ? '' : others.length
+            ? 'Nothing in this period. Elsewhere: ' + others.join(' and ') + '.'
+            : 'No announced changes match this filter.';
+          emptyState.classList.toggle('is-visible', visibleCount === 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (kindGroup) {
+        kindGroup.addEventListener('click', function (e) {
+          var btn = e.target.closest('button.chip');
+          if (!btn) return;
+          if (btn === toggleMoreBtn) {
+            var expanded = kindGroup.classList.toggle('is-expanded');
+            toggleMoreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            toggleMoreBtn.textContent = expanded ? 'show less' : toggleMoreBtn.getAttribute('data-label');
+            return;
+          }
+          var kind = btn.getAttribute('data-kind');
+          if (!kind) return;
+          activeKind = kind;
+          kindGroup.querySelectorAll('button.chip[data-kind]').forEach(function (c) {
+            c.classList.toggle('is-active', c === btn);
+            c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      }
+
+      if (periodGroup) {
+        periodGroup.addEventListener('click', function (e) {
+          var btn = e.target.closest('button.chip[data-period]');
+          if (!btn) return;
+          activePeriod = btn.getAttribute('data-period');
+          periodGroup.querySelectorAll('button.chip[data-period]').forEach(function (c) {
+            c.classList.toggle('is-active', c === btn);
+            c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      }
+
+      // A link to one change opens the right period
+      function showLinked() {
+        var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!target || !target.classList.contains('entry')) return;
+        if (searchInput) searchInput.value = '';
+        kindGroup.querySelector('[data-kind="all"]').click();
+        periodGroup.querySelector('[data-period="' + target.getAttribute('data-period') + '"]').click();
+        target.scrollIntoView({ behavior: 'instant' });
+      }
+
+      applyFilters();
+      showLinked();
+      window.addEventListener('hashchange', showLinked);
+
+      // 4. Copy prompt button
+      var copyBtn = document.getElementById('copy-prompt-btn');
+      var copyLabel = document.getElementById('copy-prompt-label');
+      var promptEl = document.getElementById('agent-prompt');
+      var copyTimer = null;
+
+      if (copyBtn && promptEl && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          var text = promptEl.textContent.trim();
+          function showCopied() {
+            copyLabel.textContent = 'Copied';
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyLabel.textContent = 'Copy';
+            }, 1500);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+              fallbackCopy(text, showCopied);
+            });
+          } else {
+            fallbackCopy(text, showCopied);
+          }
+        });
+      }
+
+      function fallbackCopy(text, onDone) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onDone();
+        } catch (err) {
+          onDone();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

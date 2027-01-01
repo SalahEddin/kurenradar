@@ -22,12 +22,17 @@ def spoken(when):
     return f"{day.day} {day:%B %Y}" if len(parts) == 3 else f"{day:%B %Y}"
 
 
+def order(change):
+    """By date. Something that is only known by month or year comes after the days in it, and no date comes last."""
+    return f"{change['effective'] or '9999'}~", change["api"]
+
+
 def coming_up(data):
     first = data["checked"]
     last = (date.fromisoformat(first) + timedelta(days=DAYS)).isoformat()
     soon = [c for c in data["changes"] if c["effective"] and first[: len(c["effective"])] <= c["effective"] <= last]
     lines = ["| Date | API | What stops | What to do |", "|---|---|---|---|"]
-    for change in sorted(soon, key=lambda c: (c["effective"], c["api"])):
+    for change in sorted(soon, key=order):
         cells = [spoken(change["effective"]), change["api"], f"{change['stops']} ([source]({change['source']}))", change["do"]]
         lines.append("| " + " | ".join(cell.replace("|", "\\|") for cell in cells) + " |")
     return "\n".join(lines)

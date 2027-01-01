@@ -12,7 +12,7 @@ def change(effective, api="A"):
 def test_coming_up_shows_the_next_three_months():
     data = {"checked": "2027-01-10", "changes": [change(e, e or "none") for e in ("2027-04-20", "2027-02", "2027-01", "2027", "2027-01-09", "2027-01-10", "2026-12", None)]}
     names = [line.split(" | ")[1] for line in u.coming_up(data).split("\n")[2:]]
-    assert names == ["2027", "2027-01", "2027-01-10", "2027-02"]
+    assert names == ["2027-01-10", "2027-01", "2027-02", "2027"]
     assert "x \\| y" in u.coming_up(data)
 
 

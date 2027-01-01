@@ -5,6 +5,7 @@ Run: python tools/check_changes.py
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 REQUIRED = {"id", "api_id", "api", "announced", "effective", "look_for", "stops", "do", "source"}
@@ -14,6 +15,16 @@ API_ALLOWED = API_REQUIRED | {"version"}
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 DAY = r"20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])"
 WHEN = re.compile(rf"20\d\d(-(0[1-9]|1[0-2]))?|{DAY}")
+
+
+def is_when(value):
+    """A day that exists, a month or a year."""
+    if not isinstance(value, str) or not WHEN.fullmatch(value):
+        return False
+    try:
+        return len(value) < 10 or bool(date.fromisoformat(value))
+    except ValueError:
+        return False
 
 
 def check_change(entry, apis):
@@ -26,10 +37,10 @@ def check_change(entry, apis):
         yield "id may only have small letters, digits and dashes"
     if apis is not None and entry["api_id"] not in apis:
         yield f"api_id is not in apis.json: {entry['api_id']}"
-    if entry["announced"] is not None and not re.fullmatch(DAY, str(entry["announced"])):
-        yield f"announced is not a date: {entry['announced']}"
-    if entry["effective"] is not None and not WHEN.fullmatch(str(entry["effective"])):
-        yield f"effective is not a date, month or year: {entry['effective']}"
+    if entry["announced"] is not None and not (is_when(entry["announced"]) and len(entry["announced"]) == 10):
+        yield f"announced is not a day that exists: {entry['announced']}"
+    if entry["effective"] is not None and not is_when(entry["effective"]):
+        yield f"effective is not a day that exists, a month or a year: {entry['effective']}"
     if not isinstance(entry["look_for"], list) or not all(isinstance(x, str) and x for x in entry["look_for"]):
         yield "look_for must be a list of texts"
     for name in ("api", "stops", "do"):

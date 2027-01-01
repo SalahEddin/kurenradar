@@ -1,0 +1,35 @@
+name: Missing change
+description: An API changes, or has changed, and it isn't on the list
+title: "Missing: "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the company's own announcement, changelog or documentation.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: api
+    attributes:
+      label: Company and API
+      placeholder: "For example: PostNL, Labelling API"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What stops working, and from when?
+      description: Quote the source if you can. Leave out what you aren't sure of.
+  - type: textarea
+    id: fix
+    attributes:
+      label: What do developers have to change?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send this
+      options:
+        - label: I searched [the website](https://salaheddin.github.io/kurenradar/), and this change isn't there.
+          required: true

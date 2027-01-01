@@ -1,0 +1,24 @@
+name: Wrong entry
+description: A date, the advice or something else in an entry is wrong or out of date
+title: "Wrong: "
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Which entry?
+      description: Click its date on the website and copy the address.
+      placeholder: https://salaheddin.github.io/kurenradar/#kvk-tls-ems
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: The page that shows it. If you work for the company, tell us here.
+      placeholder: https://

@@ -1,0 +1,28 @@
+name: Suggest an API
+description: Have Kurenradar follow another official API
+title: "Follow: "
+body:
+  - type: input
+    id: api
+    attributes:
+      label: Company and API
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Documentation
+      description: The API has to be official, with documentation from the company itself.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: changes
+    attributes:
+      label: Where does the company announce changes?
+      description: A changelog, a feed, release notes or a repository. This is what we need most.
+      placeholder: https://
+  - type: textarea
+    id: who
+    attributes:
+      label: Who uses it in the Netherlands?

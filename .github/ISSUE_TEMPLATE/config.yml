@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/SalahEddin/kurenradar/blob/main/CONTRIBUTING.md
+    about: What belongs on the list, and how to add an entry yourself
+  - name: Security problem
+    url: https://github.com/SalahEddin/kurenradar/security/advisories/new
+    about: Report it privately

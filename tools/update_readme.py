@@ -1,11 +1,14 @@
 """Fill the overviews in README.md from the lists. Run after every change: python tools/update_readme.py"""
 import json
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 DAYS = 92
+SHOWN = 10  # rows in the table with the next deadlines
+SITE = "https://salaheddin.github.io/kurenradar/"
 SECTORS = {
     "marketplace": "Marketplaces", "webshop": "Webshops", "parcels": "Parcels", "stock": "Stock and orders", "reviews": "Reviews",
     "payments": "Payments", "banking": "Banks", "accounting": "Accounting", "hr": "Payroll", "crm": "Customers and projects",
@@ -27,14 +30,24 @@ def order(change):
     return f"{change['effective'] or '9999'}~", change["api"]
 
 
-def coming_up(data):
+def first_sentence(text):
+    return re.split(r"(?<=\.) (?=[A-Z])", text, maxsplit=1)[0]
+
+
+def upcoming(data):
     first = data["checked"]
     last = (date.fromisoformat(first) + timedelta(days=DAYS)).isoformat()
-    soon = [c for c in data["changes"] if c["effective"] and first[: len(c["effective"])] <= c["effective"] <= last]
-    lines = ["| Date | API | What stops | What to do |", "|---|---|---|---|"]
-    for change in sorted(soon, key=order):
-        cells = [spoken(change["effective"]), change["api"], f"{change['stops']} ([source]({change['source']}))", change["do"]]
+    return sorted((c for c in data["changes"] if c["effective"] and first[: len(c["effective"])] <= c["effective"] <= last), key=order)
+
+
+def coming_up(data):
+    soon = upcoming(data)
+    lines = ["| Date | API | What stops |", "|---|---|---|"]
+    for change in soon[:SHOWN]:
+        cells = [spoken(change["effective"]).replace(" ", "&nbsp;"), f"[{change['api']}]({SITE}#{change['id']})", first_sentence(change["stops"])]
         lines.append("| " + " | ".join(cell.replace("|", "\\|") for cell in cells) + " |")
+    if len(soon) > SHOWN:
+        lines += ["", f"**[See all {len(soon)} changes of the next three months]({SITE}#changes)**"]
     return "\n".join(lines)
 
 
@@ -58,7 +71,11 @@ def fill(text, name, content):
 def readme():
     changes = json.loads((ROOT / "feed/changes.json").read_text())
     apis = json.loads((ROOT / "feed/apis.json").read_text())["apis"]
-    numbers = f"**{len(changes['changes'])} changes at {len({c['api_id'] for c in changes['changes']})} of the {len(apis)} official APIs we follow.** Last checked on {spoken(changes['checked'])}."
+    touched = len({c["api_id"] for c in changes["changes"]})
+    numbers = (
+        f"**{len(upcoming(changes))} changes in the next three months**, and {len(changes['changes'])} in all, at {touched} of the {len(apis)} "
+        f"official APIs we follow. Last checked on {spoken(changes['checked'])}."
+    )
     text = (ROOT / "README.md").read_text()
     for name, content in (("numbers", numbers), ("coming-up", coming_up(changes)), ("covered", covered(apis))):
         text = fill(text, name, content)
@@ -69,6 +86,6 @@ if __name__ == "__main__":
     new = readme()
     if "--check" in sys.argv:
         same = new == (ROOT / "README.md").read_text()
-        print("README.md is up to date." if same else "README.md is out of date. Run python tools/update_readme.py")
+        print("README.md is up to date." if same else "README.md is out of date. Run: uv run python tools/update_readme.py")
         sys.exit(not same)
     (ROOT / "README.md").write_text(new)

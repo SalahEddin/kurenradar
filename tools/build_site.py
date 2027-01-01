@@ -15,14 +15,8 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).parent))
 from update_readme import DAYS, ROOT, SECTORS, order, spoken  # noqa: E402
 
-SHOWN = ("Webshops", "Parcels", "Payments", "Accounting", "Government")  # the other kinds are behind a button
 SISTER = "https://salaheddin.github.io/kurenradar-home-assistant/"
 SISTER_ONLINE = False  # set to True once that site works
-ICON = (
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" '
-    'stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>'
-    '<polyline points="14 3 14 8 19 8"/></svg>'
-)
 
 
 def period(when, first):
@@ -36,18 +30,26 @@ def period(when, first):
 
 
 def in_order(changes, first):
-    groups = {"next": [], "past": [], "later": []}
+    """What comes first, soonest on top. Then what has passed, latest on top."""
+    ahead, passed = [], []
     for change in sorted(changes, key=order):
-        groups[period(change["effective"], first)].append(change)
-    return groups["next"] + groups["past"][::-1] + groups["later"]
+        (passed if period(change["effective"], first) == "past" else ahead).append(change)
+    return ahead + passed[::-1]
+
+
+def short(company):
+    return company.split(" (")[0]
 
 
 def link(label, address):
     host = urlsplit(address).netloc.removeprefix("www.")
-    return (
-        f'<a class="entry-source" href="{escape(address)}" target="_blank" rel="noopener noreferrer">{ICON}'
-        f'<span class="entry-source-text">{label}: {escape(host)}</span></a>'
-    )
+    return f'<a href="{escape(address)}">{label}: {escape(host)}</a>'
+
+
+def label(change, api):
+    """A name that fits in the calendar: 'Digipoort' says more than 'Logius', but 'bol Retailer API' is too long."""
+    name = change["api"].split(":")[0]
+    return name if len(name) <= 12 else short(api["company"])
 
 
 def note(text):
@@ -62,66 +64,50 @@ def linked(text, ids):
     def replace(match):
         found = match[0]
         if found.startswith("https://"):
-            return f'<a class="entry-link" href="{found}" target="_blank" rel="noopener noreferrer">{found}</a>'
-        return f'<a class="entry-link" href="#{found}">{found}</a>' if found in ids else found
+            return f'<a href="{found}">{found}</a>'
+        return f'<a href="#{found}">{found}</a>' if found in ids else found
 
     return re.sub(r"https://[^\s)]*[^\s).,:]|[a-z0-9]+(?:-[a-z0-9]+)+", replace, escape(text))
 
 
-def entry(change, kind, first, ids=()):
+def entry(change, api, ids=()):
     when = change["effective"]
-    words = ", ".join(f"<code>{escape(word)}</code>" for word in change["look_for"])
+    kind = SECTORS[api["sector"]]
+    words = " ".join(f"<code>{escape(word)}</code>" for word in change["look_for"])
     links = link("Source", change["source"]) + (link("More", change["more"]) if change.get("more") else "")
+    date = f'<a href="#{change["id"]}"><time datetime="{when}">{spoken(when)}</time></a><span></span>' if when else f'<a href="#{change["id"]}">No date</a>'
     return "\n".join(
         line
         for line in (
-            f'        <article class="entry" id="{change["id"]}" data-kind="{escape(kind)}" data-period="{period(when, first)}" data-date="{when or ""}">',
-            '          <div class="entry-rule" aria-hidden="true"></div>',
-            '          <div class="entry-head">',
-            f'            <time class="entry-date" datetime="{when}">{spoken(when)}</time>' if when else '            <span class="entry-date">No date</span>',
-            f'            <span class="entry-tag">{escape(kind)}</span>',
-            "          </div>",
-            f'          <h3 class="entry-api">{escape(change["api"])}</h3>',
-            '          <div class="entry-body">',
-            f"            <p>Stops: {linked(change['stops'], ids)}</p>",
-            f"            <p>Do: {linked(change['do'], ids)}</p>",
-            "          </div>",
-            f'          <div class="entry-search">Search for: {words}</div>' if words else "",
-            f'          <div class="entry-search">Note: {note(change["source_note"])}</div>' if change.get("source_note") else "",
-            f'          <div class="entry-source-row">{links}</div>',
-            "        </article>",
+            f'          <article class="row" id="{change["id"]}" data-date="{when or ""}" data-kind="{escape(kind)}" data-company="{escape(api["company"])}" data-label="{escape(label(change, api))}">',
+            f'            <p class="when">{date}</p>',
+            f'            <div><h3>{escape(change["api"])}</h3><p class="meta">{escape(kind)}</p><p class="sources">{links}</p></div>',
+            f'            <p><span class="label">What stops</span>{linked(change["stops"], ids)}</p>',
+            f'            <div><p><span class="label">What to do</span>{linked(change["do"], ids)}</p>',
+            f'              <p class="find"><span class="label">Search your code for</span>{words}</p>' if words else "",
+            f'              <p class="note">{note(change["source_note"])}</p>' if change.get("source_note") else "",
+            "            </div>",
+            "          </article>",
         )
         if line
     )
 
 
-def chips(kinds):
-    used = [kind for kind in SECTORS.values() if kind in kinds]
-    first, rest = [k for k in SHOWN if k in used], [k for k in used if k not in SHOWN]
-    chip = '            <button type="button" class="chip{}" aria-pressed="{}" data-kind="{}">{}</button>'
-    lines = [chip.format(" is-active", "true", "all", "All")]
-    lines += [chip.format(extra, "false", escape(kind), escape(kind)) for names, extra in ((first, ""), (rest, " chip-extra")) for kind in names]
-    if rest:
-        label = f"and {len(rest)} more"
-        lines.append(f'            <button type="button" class="chip" id="toggle-more-kinds" aria-expanded="false" data-label="{label}">{label}</button>')
-    return "\n".join(lines)
+def options(kinds):
+    return "\n".join(f'              <option>{escape(kind)}</option>' for kind in SECTORS.values() if kind in kinds)
 
 
-def covered(apis):
-    """Three columns, filled so that they end up about equally long."""
-    columns = [[0, []] for _ in range(3)]
+def covered(apis, changed):
+    """Every company by kind. Those with changes on the list link to them."""
+    rows = []
     for sector, title in SECTORS.items():
         names = sorted({api["company"] for api in apis if api["sector"] == sector}, key=str.lower)
-        if not names:
-            continue
-        items = "\n".join(f"              <li>{escape(name)}</li>" for name in names)
-        shortest = min(columns, key=lambda column: column[0])
-        shortest[0] += len(names) + 2
-        shortest[1].append(
-            f'          <div>\n            <h3 class="api-kind-title">{escape(title)}</h3>\n'
-            f'            <ul class="api-kind-list">\n{items}\n            </ul>\n          </div>'
-        )
-    return "\n\n".join(f'        <div class="api-col">\n{chr(10).join(blocks)}\n        </div>' for _, blocks in columns)
+        if names:
+            items = ", ".join(
+                f'<a href="#changes" data-search="{escape(name)}">{escape(name)}</a>' if name in changed else escape(name) for name in names
+            )
+            rows.append(f"          <div><dt>{escape(title)}</dt><dd>{items}</dd></div>")
+    return "\n".join(rows)
 
 
 def request():
@@ -130,27 +116,27 @@ def request():
 
 def sister():
     """The text about the Home Assistant integration, and its link at the bottom of the page."""
-    does = "that shows an alert in Home Assistant when a connection you use breaks."
+    does = "shows an alert when a connection you use breaks, and says which version works again."
     if not SISTER_ONLINE:
         return f"A free integration {does} It isn't available yet.", ""
-    return f'<a class="entry-link" href="{SISTER}">A free integration</a> {does}', f'            <a href="{SISTER}">For Home Assistant</a>\n'
+    return f'<a href="{SISTER}">A free integration</a> {does}', f'        <li><a href="{SISTER}">For Home Assistant</a></li>\n'
 
 
 def page():
     data = json.loads((ROOT / "feed/changes.json").read_text())
-    apis = json.loads((ROOT / "feed/apis.json").read_text())["apis"]
-    kinds = {api["id"]: SECTORS[api["sector"]] for api in apis}
-    changes, first = data["changes"], data["checked"]
+    apis = {api["id"]: api for api in json.loads((ROOT / "feed/apis.json").read_text())["apis"]}
+    changes = data["changes"]
     ids = {c["id"] for c in changes}
+    touched = [apis[c["api_id"]] for c in changes]
     sister_text, sister_link = sister()
     return Template((ROOT / "site/template.html").read_text()).substitute(
         total=len(changes),
-        changed=len({c["api_id"] for c in changes}),
+        changed=len({api["id"] for api in touched}),
         followed=len(apis),
-        checked=spoken(first),
-        kinds=chips({kinds[c["api_id"]] for c in changes}),
-        entries="\n\n".join(entry(c, kinds[c["api_id"]], first, ids) for c in in_order(changes, first)),
-        covered=covered(apis),
+        checked=spoken(data["checked"]).replace(" ", "&nbsp;"),
+        kinds=options({SECTORS[api["sector"]] for api in touched}),
+        entries="\n".join(entry(c, apis[c["api_id"]], ids) for c in in_order(changes, data["checked"])),
+        covered=covered(apis.values(), {api["company"] for api in touched}),
         request=escape(request(), quote=False),
         sister_text=sister_text,
         sister_link=sister_link,

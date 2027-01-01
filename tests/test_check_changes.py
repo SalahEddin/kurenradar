@@ -31,7 +31,7 @@ def test_dates(when):
 
 @pytest.mark.parametrize(
     ("field", "value"),
-    [("id", "A v1"), ("api_id", "b"), ("announced", "2027"), ("effective", "1 Feb 2027"), ("effective", "2027-13"), ("look_for", "x"),
+    [("id", "A v1"), ("api_id", "b"), ("announced", "2027"), ("effective", "1 Feb 2027"), ("effective", "2027-13"), ("effective", "2027-02-30"), ("effective", 2027), ("announced", "2026-02-31"), ("look_for", "x"),
      ("stops", ""), ("do", None), ("source", "a.nl"), ("more", "http"), ("extra", "x")],
 )
 def test_faults(field, value):

@@ -10,6 +10,7 @@ CHANGE = {
     "id": "a-v1", "api_id": "a", "api": "A <b>", "announced": None, "effective": "2027-02-01", "look_for": ["/v1/<x>"],
     "stops": "See b-v2, not c-v3 (https://z.nl/b-v2).", "do": "Use \"v2\".", "source": "https://www.a.nl/x?a=1&b=2",
 }
+API = {"company": "A & Co (Group)", "sector": "webshop"}
 
 
 def test_periods():
@@ -17,18 +18,29 @@ def test_periods():
     assert got == ["past", "next", "next", "next", "past", "next", "later", "later"]
 
 
-def test_order_is_soonest_first_then_most_recent_then_later():
+def test_order_is_soonest_first_and_passed_changes_last():
     dates = ["2026-11-01", None, "2027-01", "2027-06-01", "2026-12-01", "2027-01-20"]
     got = [c["effective"] for c in b.in_order([{"effective": d, "api": "A"} for d in dates], "2027-01-10")]
-    assert got == ["2027-01-20", "2027-01", "2026-12-01", "2026-11-01", "2027-06-01", None]
+    assert got == ["2027-01-20", "2027-01", "2027-06-01", None, "2026-12-01", "2026-11-01"]
 
 
 def test_entry_escapes_text_and_links_other_changes():
-    html = b.entry(CHANGE, "Webshops", "2027-01-10", {"b-v2"})
+    html = b.entry(CHANGE, API, {"b-v2"})
     assert "A &lt;b&gt;" in html and "<code>/v1/&lt;x&gt;</code>" in html
     assert html.count('href="#b-v2"') == 1 and 'href="#c-v3"' not in html
-    assert '(<a class="entry-link" href="https://z.nl/b-v2" target="_blank" rel="noopener noreferrer">https://z.nl/b-v2</a>).' in html
+    assert '(<a href="https://z.nl/b-v2">https://z.nl/b-v2</a>).' in html
     assert 'href="https://www.a.nl/x?a=1&amp;b=2"' in html and "Source: a.nl" in html
+
+
+def test_labels_fit_in_the_calendar():
+    assert b.label({"api": "Digipoort: FTP"}, {"company": "Logius"}) == "Digipoort"
+    assert b.label({"api": "bol Retailer API: offers"}, {"company": "bol"}) == "bol"
+    assert 'data-label="A &amp; Co"' in b.entry({**CHANGE, "api": "A very long name: x"}, API)
+
+
+def test_companies_with_changes_link_to_them():
+    apis = [{"company": name, "sector": "payments"} for name in ("B (Group)", "a")]
+    assert b.covered(apis, {"B (Group)"}) == '          <div><dt>Payments</dt><dd>a, <a href="#changes" data-search="B (Group)">B (Group)</a></dd></div>'
 
 
 def test_notes_use_the_words_on_the_page():
@@ -51,7 +63,7 @@ class Tags(HTMLParser):
         for address in (attrs.get("href"), attrs.get("src")):
             if address and address.startswith("#"):
                 self.targets.append(address[1:])
-            elif address and "://" not in address:
+            elif address and "://" not in address and address != "./":
                 self.files.append(address)
 
     def handle_startendtag(self, tag, attrs):
@@ -73,6 +85,7 @@ def test_the_real_page(tmp_path):
     assert set(tags.targets) <= set(tags.ids)
     assert all((tmp_path / "site" / name).is_file() for name in tags.files)
     assert "look_for" not in html
+    assert (tmp_path / "site/share.jpg").is_file()
     assert json.loads((tmp_path / "site/feed/breaks.json").read_text())["schema"] == 1  # the integration reads this file
 
 

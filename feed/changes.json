@@ -1,5 +1,5 @@
 {
-  "about": "Dated changes that can break working code, soonest first after the ones that already happened. Every entry was read on an official page, unless 'source_note' says otherwise.",
+  "about": "Dated changes that can break working code. Every entry was read on an official page, unless 'source_note' says otherwise.",
   "checked": "2027-01-01",
   "changes": [
     {
@@ -1129,7 +1129,7 @@
       "look_for": [
         "shopify.app.toml"
       ],
-      "stops": "Public apps that don't enforce an IP allowlist have been out of the App Store since 20 November 2026. On 15 January 2027 they lose API access and are uninstalled from every store.",
+      "stops": "Public apps that don't enforce an IP allowlist lose API access on 15 January 2027 and are uninstalled from every store. They have been out of the App Store since 20 November 2026.",
       "do": "In the Dev Dashboard, first add the addresses your app calls from, then turn on enforcement before 15 January.",
       "source": "https://shopify.dev/changelog/public-apps-without-an-ip-allowlist-will-be-uninstalled",
       "source_note": "Code can't show whether an allowlist is set; check the Dev Dashboard."
